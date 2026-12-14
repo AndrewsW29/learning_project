@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design language</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width:1600px;height:960px;box-sizing:border-box;background:#F2F2F7;color:#111114;padding:48px;display:flex;flex-direction:column;gap:24px;overflow:hidden">
+
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+<div>
+<h1 style="margin:0;font-size:34px;line-height:41px;font-weight:700;letter-spacing:-0.4px">Gym platform design language</h1>
+<p style="margin:6px 0 0;font-size:17px;line-height:22px;color:#5C5C61">One iOS-inspired system. Grouped light surfaces, large titles, system blue. Navigation changes per platform, the look does not.</p>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+
+<section style="background:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:20px;line-height:25px;font-weight:600">Color</h2>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 12px">
+<div><div style="height:44px;border-radius:12px;background:#0A6CE0"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">Accent</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#0A6CE0</div></div>
+<div><div style="height:44px;border-radius:12px;background:#111114"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">Label</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#111114</div></div>
+<div><div style="height:44px;border-radius:12px;background:#5C5C61"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">Secondary</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#5C5C61</div></div>
+<div><div style="height:44px;border-radius:12px;background:#F2F2F7;border:1px solid #D9D9DE;box-sizing:border-box"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">Background</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#F2F2F7</div></div>
+<div><div style="height:44px;border-radius:12px;background:#fff;border:1px solid #D9D9DE;box-sizing:border-box"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">Card</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#FFFFFF</div></div>
+<div><div style="height:44px;border-radius:12px;background:#D9D9DE"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">Separator</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#D9D9DE</div></div>
+<div><div style="height:44px;border-radius:12px;background:#34C759"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">On track</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#34C759</div></div>
+<div><div style="height:44px;border-radius:12px;background:#FF9F0A"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">Attention</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#FF9F0A</div></div>
+<div><div style="height:44px;border-radius:12px;background:#FF453A"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">Safety</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#FF453A</div></div>
+<div><div style="height:44px;border-radius:12px;background:#0A6CE0"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">Protein</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#0A6CE0</div></div>
+<div><div style="height:44px;border-radius:12px;background:#E8A200"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">Carbs</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#E8A200</div></div>
+<div><div style="height:44px;border-radius:12px;background:#1BA39C"></div><div style="margin-top:8px;font-size:12px;line-height:16px;font-weight:600">Fat</div><div style="font-size:12px;line-height:16px;color:#5C5C61">#1BA39C</div></div>
+</div>
+<p style="margin:0;font-size:13px;line-height:18px;color:#5C5C61">Bright fills are for rings, bars and dots only. Status text uses the darker pairs: #17692F on #E3F4E8, #9A4A00 on #FFF1DB, #B3261E on #FDE4E2, #0859BB on #E6F0FC. Each passes 4.5:1.</p>
+</section>
+
+<section style="background:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:20px;line-height:25px;font-weight:600">Type</h2>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:34px;line-height:41px;font-weight:700;letter-spacing:-0.4px">Large title</span><span style="font-size:13px;color:#5C5C61">34 / 41 bold</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:22px;line-height:28px;font-weight:600">Title</span><span style="font-size:13px;color:#5C5C61">22 / 28 semibold</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:17px;line-height:22px;font-weight:600">Headline</span><span style="font-size:13px;color:#5C5C61">17 / 22 semibold</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:17px;line-height:22px">Body copy and list rows</span><span style="font-size:13px;color:#5C5C61">17 / 22 regular</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;line-height:20px;color:#5C5C61">Subhead, secondary text</span><span style="font-size:13px;color:#5C5C61">15 / 20 regular</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:13px;line-height:18px;color:#5C5C61">Footnote, units, captions</span><span style="font-size:13px;color:#5C5C61">13 / 18 regular</span></div>
+</div>
+<p style="margin:0;font-size:13px;line-height:18px;color:#5C5C61">San Francisco on Apple devices, Inter elsewhere. Numbers in tables and set logs use tabular figures. Radius: cards 16, rows and buttons 12, chips full.</p>
+</section>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px">
+
+<section style="background:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:20px;line-height:25px;font-weight:600">Components</h2>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<button style="height:50px;padding:0 24px;border:0;border-radius:14px;background:#0A6CE0;color:#fff;font-size:17px;font-weight:600">Start workout</button>
+<button style="height:50px;padding:0 24px;border:0;border-radius:14px;background:#E6F0FC;color:#0859BB;font-size:17px;font-weight:600">Log weight</button>
+</div>
+<div style="display:flex;background:#E3E3E8;border-radius:10px;height:44px">
+<button style="flex:1;border:0;background:transparent;font-size:15px;color:#111114">Weight</button>
+<button style="flex:1;border:0;background:#fff;margin:2px;border-radius:8px;font-size:15px;font-weight:600;color:#111114;box-shadow:0 1px 3px rgba(0,0,0,.14)">Body fat</button>
+<button style="flex:1;border:0;background:transparent;font-size:15px;color:#111114">Strength</button>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<span style="padding:5px 12px;border-radius:999px;background:#E3F4E8;color:#17692F;font-size:13px;font-weight:600">On track</span>
+<span style="padding:5px 12px;border-radius:999px;background:#FFF1DB;color:#9A4A00;font-size:13px;font-weight:600">Stalled</span>
+<span style="padding:5px 12px;border-radius:999px;background:#FDE4E2;color:#B3261E;font-size:13px;font-weight:600">Clearance needed</span>
+</div>
+<div style="display:flex;gap:16px;align-items:center">
+<svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="Calorie ring, 956 of 2,238 kilocalories"><circle cx="44" cy="44" r="36" fill="none" stroke="#E5E5EA" stroke-width="10"/><circle cx="44" cy="44" r="36" fill="none" stroke="#0A6CE0" stroke-width="10" stroke-linecap="round" stroke-dasharray="97.3 226.2" transform="rotate(-90 44 44)"/><text x="44" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#111114">956</text></svg>
+<div><div style="font-size:17px;line-height:22px;font-weight:600">956 of 2,238 kcal</div><div style="font-size:13px;line-height:18px;color:#5C5C61">Ring plus one clear number. Rings show progress, never alone.</div></div>
+</div>
+</section>
+
+<section style="background:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:20px;line-height:25px;font-weight:600">How each platform adapts</h2>
+<div style="display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:0;font-size:14px;line-height:19px">
+<div style="padding:10px 0;border-bottom:1px solid #D9D9DE"></div>
+<div style="padding:10px 12px;border-bottom:1px solid #D9D9DE;font-weight:600">iOS</div>
+<div style="padding:10px 12px;border-bottom:1px solid #D9D9DE;font-weight:600">Android</div>
+<div style="padding:10px 12px;border-bottom:1px solid #D9D9DE;font-weight:600">Web</div>
+
+<div style="padding:12px 0;border-bottom:1px solid #D9D9DE;color:#5C5C61">Navigation</div>
+<div style="padding:12px;border-bottom:1px solid #D9D9DE">Tab bar, four tabs, large titles</div>
+<div style="padding:12px;border-bottom:1px solid #D9D9DE">Top app bar, bottom navigation</div>
+<div style="padding:12px;border-bottom:1px solid #D9D9DE">Left sidebar, search on top</div>
+
+<div style="padding:12px 0;border-bottom:1px solid #D9D9DE;color:#5C5C61">Main action</div>
+<div style="padding:12px;border-bottom:1px solid #D9D9DE">Full-width blue button on the card</div>
+<div style="padding:12px;border-bottom:1px solid #D9D9DE">Extended floating action button</div>
+<div style="padding:12px;border-bottom:1px solid #D9D9DE">Button at the top right of the page</div>
+
+<div style="padding:12px 0;border-bottom:1px solid #D9D9DE;color:#5C5C61">Going back</div>
+<div style="padding:12px;border-bottom:1px solid #D9D9DE">Chevron and swipe from the edge</div>
+<div style="padding:12px;border-bottom:1px solid #D9D9DE">System back gesture, arrow in the bar</div>
+<div style="padding:12px;border-bottom:1px solid #D9D9DE">Breadcrumb above the title</div>
+
+<div style="padding:12px 0;color:#5C5C61">Sheets</div>
+<div style="padding:12px">Page sheet with a grabber</div>
+<div style="padding:12px">Modal bottom sheet</div>
+<div style="padding:12px">Side panel or dialog</div>
+</div>
+</section>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

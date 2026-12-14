@@ -1,0 +1,345 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-11T19:00:00Z"
+  },
+  "title": "Gym platform: web, iOS and Android design",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 300,
+      "w": 1600,
+      "h": 960,
+      "title": "Design language"
+    },
+    "web-dashboard.dc.html": {
+      "x": 0,
+      "y": 1760,
+      "w": 1440,
+      "h": 1100,
+      "expand": "fill",
+      "title": "Web: coach dashboard"
+    },
+    "web-client.dc.html": {
+      "x": 1520,
+      "y": 1760,
+      "w": 1440,
+      "h": 1220,
+      "expand": "fill",
+      "title": "Web: client progress"
+    },
+    "web-program.dc.html": {
+      "x": 3040,
+      "y": 1760,
+      "w": 1440,
+      "h": 900,
+      "expand": "fill",
+      "title": "Web: program builder"
+    },
+    "ios-today.dc.html": {
+      "x": 0,
+      "y": 3700,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "iOS: Today"
+    },
+    "ios-workout.dc.html": {
+      "x": 470,
+      "y": 3700,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "iOS: Workout"
+    },
+    "ios-nutrition.dc.html": {
+      "x": 940,
+      "y": 3700,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "iOS: Eat"
+    },
+    "ios-progress.dc.html": {
+      "x": 1410,
+      "y": 3700,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "iOS: Progress"
+    },
+    "android-today.dc.html": {
+      "x": 0,
+      "y": 5540,
+      "w": 412,
+      "h": 892,
+      "is_interactive": true,
+      "title": "Android: Today"
+    },
+    "android-workout.dc.html": {
+      "x": 492,
+      "y": 5540,
+      "w": 412,
+      "h": 892,
+      "is_interactive": true,
+      "title": "Android: Workout"
+    },
+    "android-nutrition.dc.html": {
+      "x": 984,
+      "y": 5540,
+      "w": 412,
+      "h": 892,
+      "is_interactive": true,
+      "title": "Android: Eat"
+    },
+    "ios-health.dc.html": {
+      "x": 0,
+      "y": 9400,
+      "w": 1330,
+      "h": 1300,
+      "expand": "fill",
+      "title": "iOS health: screening, injuries, restrictions"
+    },
+    "ios-photos.dc.html": {
+      "x": 1410,
+      "y": 9400,
+      "w": 1330,
+      "h": 1300,
+      "expand": "fill",
+      "title": "iOS progress photos"
+    },
+    "web-profile.dc.html": {
+      "x": 2820,
+      "y": 9400,
+      "w": 1440,
+      "h": 1300,
+      "expand": "fill",
+      "title": "Web profile"
+    },
+    "ios-profile.dc.html": {
+      "x": 0,
+      "y": 11100,
+      "w": 1200,
+      "h": 1300,
+      "expand": "fill",
+      "title": "iOS profile"
+    },
+    "android-profile.dc.html": {
+      "x": 1280,
+      "y": 11100,
+      "w": 1200,
+      "h": 1350,
+      "expand": "fill",
+      "title": "Android profile"
+    },
+    "web-clients.dc.html": {
+      "x": 2560,
+      "y": 11100,
+      "w": 1440,
+      "h": 1500,
+      "expand": "fill",
+      "title": "Web clients"
+    },
+    "web-goals.dc.html": {
+      "x": 0,
+      "y": 12800,
+      "w": 1440,
+      "h": 1500,
+      "expand": "fill",
+      "title": "Web goals"
+    },
+    "web-exercises.dc.html": {
+      "x": 1520,
+      "y": 12800,
+      "w": 1440,
+      "h": 1500,
+      "expand": "fill",
+      "title": "Web exercise library"
+    },
+    "web-supplements.dc.html": {
+      "x": 3040,
+      "y": 12800,
+      "w": 1440,
+      "h": 1500,
+      "expand": "fill",
+      "title": "Web supplements"
+    },
+    "web-calculators.dc.html": {
+      "x": 0,
+      "y": 14500,
+      "w": 1440,
+      "h": 1500,
+      "expand": "fill",
+      "title": "Web calculators"
+    },
+    "web-nutrition-plans.dc.html": {
+      "x": 1520,
+      "y": 14500,
+      "w": 1440,
+      "h": 1500,
+      "expand": "fill",
+      "title": "Web nutrition plans"
+    },
+    "web-recommendations.dc.html": {
+      "x": 3040,
+      "y": 14500,
+      "w": 1440,
+      "h": 1500,
+      "expand": "fill",
+      "title": "Web recommendations"
+    },
+    "web-data-requests.dc.html": {
+      "x": 0,
+      "y": 16200,
+      "w": 1440,
+      "h": 1400,
+      "expand": "fill",
+      "title": "Web data requests"
+    },
+    "ios-data-requests.dc.html": {
+      "x": 1520,
+      "y": 16200,
+      "w": 1200,
+      "h": 1300,
+      "expand": "fill",
+      "title": "iOS data requests"
+    },
+    "android-consents.dc.html": {
+      "x": 2800,
+      "y": 16200,
+      "w": 1200,
+      "h": 1350,
+      "expand": "fill",
+      "title": "Android consents"
+    },
+    "android-data-requests.dc.html": {
+      "x": 0,
+      "y": 17900,
+      "w": 1200,
+      "h": 1350,
+      "expand": "fill",
+      "title": "Android data requests"
+    },
+    "notifications.dc.html": {
+      "x": 1280,
+      "y": 17900,
+      "w": 3500,
+      "h": 1500,
+      "expand": "fill",
+      "title": "Notifications"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "web-dashboard.dc.html",
+    "web-client.dc.html",
+    "web-program.dc.html",
+    "ios-today.dc.html",
+    "ios-workout.dc.html",
+    "ios-nutrition.dc.html",
+    "ios-progress.dc.html",
+    "android-today.dc.html",
+    "android-workout.dc.html",
+    "android-nutrition.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": 0,
+      "text": "Design language",
+      "kind": "title1",
+      "maxW": 1600
+    },
+    "t2": {
+      "x": 0,
+      "y": 1480,
+      "text": "Web: coach and admin",
+      "kind": "title1",
+      "maxW": 4440
+    },
+    "t3": {
+      "x": 0,
+      "y": 3420,
+      "text": "iOS: client app",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "t4": {
+      "x": 0,
+      "y": 5260,
+      "text": "Android: client app",
+      "kind": "title1",
+      "maxW": 1400
+    },
+    "w1": {
+      "x": 0,
+      "y": 2960,
+      "w": 300,
+      "size": "s",
+      "fill": "blue",
+      "text": "Dashboard calls\nGET /gyms/{gym_id}/clients\nGET /gyms/{gym_id}/recommendations?status=pending\nGap: the API has no gym-wide adherence endpoint yet. The weekly workout chart and the 79% tile need one, or a sum over workout-sessions."
+    },
+    "w2": {
+      "x": 1520,
+      "y": 3080,
+      "w": 300,
+      "size": "s",
+      "fill": "blue",
+      "text": "Client page calls\nGET /clients/{client_id}\nGET .../progress/weight-trend\nGET .../progress/weekly-summaries\nGET .../goals, .../recommendations\nPOST .../recommendations/{id}/decision"
+    },
+    "w3": {
+      "x": 3040,
+      "y": 2760,
+      "w": 300,
+      "size": "s",
+      "fill": "blue",
+      "text": "Program builder calls\nGET /gyms/{gym_id}/programs/{id}\nPUT .../programs/{id}/days\nGET /gyms/{gym_id}/exercises?safe_for_client_id=\nGET .../progress/weekly-muscle-sets"
+    },
+    "i1": {
+      "x": 0,
+      "y": 4570,
+      "w": 300,
+      "size": "s",
+      "fill": "blue",
+      "text": "Today calls\nGET /me\nGET .../goals, .../nutrition-plans/current\nGET .../nutrition/days\nGET .../workout-sessions"
+    },
+    "i2": {
+      "x": 470,
+      "y": 4570,
+      "w": 300,
+      "size": "s",
+      "fill": "blue",
+      "text": "Workout calls\nPUT .../workout-sessions/{session_id}\nPUT .../sets/{set_id} on each tick\nGET .../progress/e1rm?exercise_id=\nWorks offline: ids are made on the phone"
+    },
+    "i3": {
+      "x": 940,
+      "y": 4570,
+      "w": 300,
+      "size": "s",
+      "fill": "blue",
+      "text": "Eat calls\nGET /gyms/{gym_id}/foods?q=\nPUT .../food-log/{entry_id}\nGET .../nutrition/days\nGET .../nutrition-plans/current"
+    },
+    "i4": {
+      "x": 1410,
+      "y": 4570,
+      "w": 300,
+      "size": "s",
+      "fill": "blue",
+      "text": "Progress calls\nGET .../progress/weight-trend\nPOST .../check-ins\nGET .../photos\nGET .../progress/e1rm"
+    },
+    "a1": {
+      "x": 0,
+      "y": 6460,
+      "w": 300,
+      "size": "s",
+      "fill": "blue",
+      "text": "Same endpoints as the iOS screens. Only the navigation chrome changes: top app bar, bottom navigation, floating action button. The Progress tab opens the iOS Progress screen."
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,38 @@
+// Tokens from config/ux-ui/design-system.md (light + dark). Used by Tailwind via CSS variables.
+:root {
+  --c-surface: #ffffff;
+  --c-surface-alt: #f1f5f9;
+  --c-text: #0f172a;
+  --c-text-muted: #475569;
+  --c-accent: #1d4ed8;
+  --c-border: #cbd5e1;
+  --c-success: #15803d;
+  --c-danger: #b91c1c;
+  --c-warning: #b45309;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-surface: #0f172a;
+    --c-surface-alt: #1e293b;
+    --c-text: #f8fafc;
+    --c-text-muted: #cbd5e1;
+    --c-accent: #73a0ff;
+    --c-border: #334155;
+    --c-success: #4ade80;
+    --c-danger: #f87171;
+    --c-warning: #fbbf24;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

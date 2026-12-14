@@ -1,0 +1,7 @@
+.build/
+*.xcodeproj
+DerivedData/
+App/
+UITests/
+.git
+.env*

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.angular/
+.git/
+coverage/
+*.log
+.env*
+deployment/*
+!deployment/docker/
+deployment/docker/*
+!deployment/docker/default.conf.template

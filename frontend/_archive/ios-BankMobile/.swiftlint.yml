@@ -1,0 +1,12 @@
+included:
+  - Sources
+  - App
+  - Tests
+  - UITests
+disabled_rules:
+  - trailing_comma
+line_length:
+  warning: 140
+  error: 200
+identifier_name:
+  min_length: 2

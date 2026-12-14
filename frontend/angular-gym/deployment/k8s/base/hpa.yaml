@@ -1,0 +1,25 @@
+# Horizontal autoscaling (FR-017): starts at 1 replica, never above 5, scales at 70% of the CPU request.
+# Overlays must not set replicas, otherwise every deploy resets the count (deployment/check-scaling.sh).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: angular-bank
+  labels:
+    app: angular-bank
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: angular-bank
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300

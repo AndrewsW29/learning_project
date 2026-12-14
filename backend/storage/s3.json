@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "gym-dev",
+      "credentials": [{ "accessKey": "gymdev", "secretKey": "gymdev-secret" }],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

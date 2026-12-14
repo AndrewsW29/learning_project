@@ -1,0 +1,91 @@
+# Deploy identity of the GitLab job (spec 007 D22). k3s applies this file at first boot from its auto-deploy directory.
+# The job's kubeconfig is built from the token Secret below (deployment/ci/make-deployer-kubeconfig.sh), so no cluster-admin
+# file ever lives in GitLab (D11). Rules are the kubectl calls of `run.sh deploy` and `rollback`; no delete, no wildcard.
+# Keep the five copies byte-identical: deployment/check-deploy-identity.sh.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bank-challange
+  labels:
+    bank/isolated: "true"
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/warn: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: gitlab-deployer
+  namespace: bank-challange
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gitlab-deployer-token
+  namespace: bank-challange
+  annotations:
+    kubernetes.io/service-account.name: gitlab-deployer
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: gitlab-deployer
+  namespace: bank-challange
+rules:
+  - apiGroups: [""]
+    resources: [configmaps, secrets, services]
+    verbs: [get, create, patch]
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list, watch, create, patch]
+  - apiGroups: [apps]
+    resources: [replicasets]
+    verbs: [get, list]
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
+    verbs: [get, create, patch]
+  - apiGroups: [networking.k8s.io]
+    resources: [networkpolicies]
+    verbs: [get, list, create, patch]
+  # read-only, for deployment/ci/diagnose.sh k8s after a failed deploy
+  - apiGroups: [""]
+    resources: [pods, pods/log, events]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: gitlab-deployer
+  namespace: bank-challange
+subjects:
+  - kind: ServiceAccount
+    name: gitlab-deployer
+    namespace: bank-challange
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: gitlab-deployer
+---
+# `kubectl apply` of namespace.yaml first reads the existing Namespace, which a namespaced Role cannot allow.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: gitlab-deployer-namespace
+rules:
+  - apiGroups: [""]
+    resources: [namespaces]
+    resourceNames: [bank-challange]
+    verbs: [get, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: gitlab-deployer-namespace
+subjects:
+  - kind: ServiceAccount
+    name: gitlab-deployer
+    namespace: bank-challange
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: gitlab-deployer-namespace

@@ -1,0 +1,13 @@
+included:
+  - App
+  - Core
+  - DesignSystem
+  - Features
+  - GymAppTests
+disabled_rules:
+  - trailing_comma
+line_length:
+  warning: 120
+  error: 160
+identifier_name:
+  min_length: 2

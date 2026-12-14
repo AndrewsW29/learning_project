@@ -1,0 +1,7 @@
+# Configuration contract of frontend/angular-bank (FR-020). `constant` stays in the base ConfigMap; `config` and `credentials`
+# live in OpenStack Barbican, are written by the config-seed stage and rendered by deploy.
+# value: ${VAR} reads that environment variable at seed time, ${VAR:-default} falls back, a plain text is literal.
+service: frontend/angular-bank
+workload: angular-bank
+keys:
+  - {name: API_GATEWAY_URL, kind: config, value: "${API_GATEWAY_URL}"}

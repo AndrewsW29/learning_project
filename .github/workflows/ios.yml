@@ -1,0 +1,14 @@
+name: ios
+on:
+  push: { paths: ["frontend/ios-gym/GymApp/**", ".github/workflows/ios.yml"] }
+  pull_request: { paths: ["frontend/ios-gym/GymApp/**"] }
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: frontend/ios-gym/GymApp } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen swiftlint
+      - run: xcodegen generate
+      - run: swiftlint --strict
+      - run: xcodebuild test -scheme GymApp -destination 'platform=iOS Simulator,name=iPhone 15'

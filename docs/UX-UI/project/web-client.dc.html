@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Web client progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #0A6CE0;outline-offset:2px}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+</style>
+</helmet>
+<div style="display:flex;width:100%;height:100%;min-height:1220px;background:#F2F2F7;color:#111114;overflow:hidden">
+<aside style="width:240px;flex:none;background:#fff;border-right:1px solid #E5E5EA;display:flex;flex-direction:column;padding:20px 12px 16px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:12px;padding:4px 8px 20px"><div style="width:36px;height:36px;border-radius:10px;background:#0A6CE0;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center" aria-hidden="true">IW</div><div><div style="font-size:15px;line-height:20px;font-weight:600">Iron Works Gym</div><div style="font-size:13px;line-height:18px;color:#5C5C61">Coach workspace</div></div></div>
+<nav aria-label="Main" style="display:flex;flex-direction:column;gap:2px">
+<a href="web-dashboard.dc.html" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:15px;box-sizing:border-box;color:#111114;font-weight:500;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+<a href="web-client.dc.html" aria-current="page" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:15px;box-sizing:border-box;background:#E6F0FC;color:#0859BB;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5a3.2 3.2 0 0 1 0 6M18 14.5c2 .7 3.5 2.5 3.5 5.5"/></svg>Clients</a>
+<a href="web-program.dc.html" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:15px;box-sizing:border-box;color:#111114;font-weight:500;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Programs</a>
+<button type="button" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:15px;box-sizing:border-box;color:#111114;font-weight:500;border:0;background:transparent;text-align:left;width:100%;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1.5 1-2 1-3.5M14 7c0-1.5 1-2 1-3.5"/></svg>Nutrition plans</button>
+<button type="button" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:15px;box-sizing:border-box;color:#111114;font-weight:500;border:0;background:transparent;text-align:left;width:100%;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Exercise library</button>
+<button type="button" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:15px;box-sizing:border-box;color:#111114;font-weight:500;border:0;background:transparent;text-align:left;width:100%;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Gym settings</button>
+</nav>
+<div style="margin-top:auto;display:flex;align-items:center;gap:12px;padding:12px 8px 0;border-top:1px solid #E5E5EA"><div style="width:36px;height:36px;border-radius:18px;background:#E6F0FC;color:#0859BB;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center" aria-hidden="true">TT</div><div><div style="font-size:15px;line-height:20px;font-weight:500">Tom Trainer</div><div style="font-size:13px;line-height:18px;color:#5C5C61">Trainer</div></div></div>
+</aside>
+<main style="flex:1;min-width:0;padding:32px 40px;box-sizing:border-box">
+<div style="max-width:1120px;margin:0 auto">
+
+<header>
+<nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;color:#5C5C61"><a href="web-dashboard.dc.html" style="color:#0859BB">Clients</a><span aria-hidden="true">/</span><span aria-current="page">Chris Client</span></nav>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:8px">
+<div style="display:flex;align-items:center;gap:16px"><div style="width:56px;height:56px;border-radius:28px;background:#E6F0FC;color:#0859BB;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none" aria-hidden="true">CC</div>
+<div>
+<h1 style="font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.3px">Chris Client</h1>
+<div style="display:flex;align-items:center;gap:10px;margin-top:4px;font-size:15px;line-height:20px;color:#5C5C61"><span style="display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;white-space:nowrap;color:#9A4A00;background:#FFF1DB">Stalled</span><span>Cut, week 3 of 11</span><span aria-hidden="true">·</span><span>Trainer: Tom Trainer</span><span aria-hidden="true">·</span><span>Last check-in today</span></div>
+</div></div>
+<div style="display:flex;gap:8px">
+<button type="button" style="height:44px;padding:0 20px;border:0;border-radius:12px;background:#E6F0FC;color:#0859BB;font-size:15px;font-weight:600;cursor:pointer">Message</button>
+<a href="web-program.dc.html" style="height:44px;padding:0 20px;border-radius:12px;background:#0A6CE0;color:#fff;font-size:15px;font-weight:600;display:inline-flex;align-items:center;box-sizing:border-box">Open program</a>
+<button type="button" aria-label="More actions" style="width:44px;height:44px;border:0;border-radius:12px;background:#E6F0FC;color:#0859BB;cursor:pointer;font-size:20px;line-height:1">&#8943;</button>
+</div>
+</div>
+</header>
+
+<div style="background:#fff;border-radius:16px;margin-top:24px;box-sizing:border-box">
+<div role="tablist" aria-label="Client sections" style="display:flex;padding:0 24px;border-bottom:1px solid #E5E5EA"><button type="button" role="tab" aria-selected="true" style="height:48px;padding:0 4px;margin-right:24px;border:0;background:transparent;font-size:15px;cursor:pointer;font-weight:600;color:#111114;box-shadow:inset 0 -3px 0 #0A6CE0">Overview</button><button type="button" role="tab" aria-selected="false" style="height:48px;padding:0 4px;margin-right:24px;border:0;background:transparent;font-size:15px;cursor:pointer;color:#5C5C61;font-weight:500">Training</button><button type="button" role="tab" aria-selected="false" style="height:48px;padding:0 4px;margin-right:24px;border:0;background:transparent;font-size:15px;cursor:pointer;color:#5C5C61;font-weight:500">Nutrition</button><button type="button" role="tab" aria-selected="false" style="height:48px;padding:0 4px;margin-right:24px;border:0;background:transparent;font-size:15px;cursor:pointer;color:#5C5C61;font-weight:500">Check-ins</button><button type="button" role="tab" aria-selected="false" style="height:48px;padding:0 4px;margin-right:24px;border:0;background:transparent;font-size:15px;cursor:pointer;color:#5C5C61;font-weight:500">Notes</button></div>
+
+<div role="tabpanel" style="display:grid;grid-template-columns:1fr 1px 384px;column-gap:32px;padding:0 24px 8px">
+
+<div style="min-width:0">
+<section style="padding:24px 0 24px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:17px;line-height:22px;font-weight:600">Weight trend</h2><div role="group" aria-label="Metric" style="display:inline-flex;background:#E3E3E8;border-radius:10px"><button type="button" aria-pressed="true" style="height:36px;padding:0 16px;border:0;border-radius:8px;background:#fff;font-size:15px;font-weight:600;color:#111114;box-shadow:0 1px 3px rgba(0,0,0,.14);cursor:pointer;margin:2px">Weight</button><button type="button" aria-pressed="false" style="height:36px;padding:0 16px;border:0;border-radius:8px;background:transparent;font-size:15px;color:#111114;cursor:pointer;margin:2px">Body fat</button><button type="button" aria-pressed="false" style="height:36px;padding:0 16px;border:0;border-radius:8px;background:transparent;font-size:15px;color:#111114;cursor:pointer;margin:2px">Waist</button></div></div>
+<div style="margin-top:12px"><svg viewBox="0 0 720 252" width="100%" role="img" aria-label="Weight in kilograms. 86.2 on Sep 7, falling to 84.7 on Sep 28. No check-ins until the cut starts on Dec 14 at 84.7, then 84.63 on Dec 21 and 84.56 on Dec 28. The plan line falls to 78.4 by Mar 1." style="display:block"><line x1="48" y1="220.0" x2="688" y2="220.0" stroke="#E5E5EA"/><text x="38" y="224.0" text-anchor="end" font-size="12" fill="#5C5C61">78</text><line x1="48" y1="175.6" x2="688" y2="175.6" stroke="#E5E5EA"/><text x="38" y="179.6" text-anchor="end" font-size="12" fill="#5C5C61">80</text><line x1="48" y1="131.1" x2="688" y2="131.1" stroke="#E5E5EA"/><text x="38" y="135.1" text-anchor="end" font-size="12" fill="#5C5C61">82</text><line x1="48" y1="86.7" x2="688" y2="86.7" stroke="#E5E5EA"/><text x="38" y="90.7" text-anchor="end" font-size="12" fill="#5C5C61">84</text><line x1="48" y1="42.2" x2="688" y2="42.2" stroke="#E5E5EA"/><text x="38" y="46.2" text-anchor="end" font-size="12" fill="#5C5C61">86</text><rect x="132.8" y="20" width="265.6" height="200" fill="#F2F2F7"/><text x="265.6" y="124" text-anchor="middle" font-size="12" fill="#5C5C61">No check-ins</text><line x1="406.4" y1="20" x2="406.4" y2="220" stroke="#0859BB" stroke-width="1" stroke-dasharray="4 4"/><text x="412.4" y="14" font-size="12" font-weight="600" fill="#0859BB">Cut starts</text><line x1="406.4" y1="71.1" x2="688.0" y2="211.1" stroke="#0A6CE0" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/><text x="684.0" y="201.1" text-anchor="end" font-size="12" font-weight="600" fill="#0859BB">Plan: 78.4 kg by Mar 1</text><polyline points="48.0,37.8 73.6,51.1 99.2,62.2 124.8,71.1" fill="none" stroke="#0A6CE0" stroke-width="2.5" stroke-linejoin="round"/><polyline points="406.4,71.1 432.0,72.7 457.6,74.2" fill="none" stroke="#0A6CE0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="48.0" cy="37.8" r="4.5" fill="#0A6CE0" stroke="#fff" stroke-width="2"/><circle cx="73.6" cy="51.1" r="4.5" fill="#0A6CE0" stroke="#fff" stroke-width="2"/><circle cx="99.2" cy="62.2" r="4.5" fill="#0A6CE0" stroke="#fff" stroke-width="2"/><circle cx="124.8" cy="71.1" r="4.5" fill="#0A6CE0" stroke="#fff" stroke-width="2"/><circle cx="406.4" cy="71.1" r="4.5" fill="#0A6CE0" stroke="#fff" stroke-width="2"/><circle cx="432.0" cy="72.7" r="4.5" fill="#0A6CE0" stroke="#fff" stroke-width="2"/><circle cx="457.6" cy="74.2" r="4.5" fill="#0A6CE0" stroke="#fff" stroke-width="2"/><text x="467.6" y="64.2" font-size="13" font-weight="600" fill="#111114">84.56 kg</text><text x="48.0" y="244" text-anchor="start" font-size="12" fill="#5C5C61">Sep 7</text><text x="124.8" y="244" text-anchor="middle" font-size="12" fill="#5C5C61">Sep 28</text><text x="406.4" y="244" text-anchor="middle" font-size="12" fill="#5C5C61">Dec 14</text><text x="688.0" y="244" text-anchor="end" font-size="12" fill="#5C5C61">Mar 1</text></svg></div>
+</section>
+<section style="padding:24px 0;border-top:1px solid #E5E5EA">
+<h2 style="font-size:17px;line-height:22px;font-weight:600">Weekly summary</h2>
+<p style="font-size:13px;line-height:18px;color:#5C5C61;margin-top:2px">Weight is the weekly average. Calories and protein are daily averages.</p>
+<table style="width:100%;border-collapse:collapse;margin-top:8px"><thead><tr><th scope="col" style="font-size:13px;line-height:18px;font-weight:500;color:#5C5C61;text-align:left;padding:8px 12px">Week</th><th scope="col" style="font-size:13px;line-height:18px;font-weight:500;color:#5C5C61;text-align:right;padding:8px 12px">Weight (kg)</th><th scope="col" style="font-size:13px;line-height:18px;font-weight:500;color:#5C5C61;text-align:right;padding:8px 12px">Change</th><th scope="col" style="font-size:13px;line-height:18px;font-weight:500;color:#5C5C61;text-align:right;padding:8px 12px">Calories</th><th scope="col" style="font-size:13px;line-height:18px;font-weight:500;color:#5C5C61;text-align:right;padding:8px 12px">Protein</th><th scope="col" style="font-size:13px;line-height:18px;font-weight:500;color:#5C5C61;text-align:right;padding:8px 12px">Workouts</th></tr></thead><tbody><tr><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:left;font-variant-numeric:tabular-nums;font-weight:600">Dec 21 to 27</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">84.63</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">−0.07 kg</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">2,205</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">156 g</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">3 of 4</td></tr><tr><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:left;font-variant-numeric:tabular-nums;font-weight:600">Dec 14 to 20</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">84.70</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">Start</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">2,251</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">151 g</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">4 of 4</td></tr><tr><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:left;font-variant-numeric:tabular-nums;font-weight:600">Dec 28 to today</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">84.56</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">−0.07 kg</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">956 so far</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">79 g</td><td style="font-size:15px;line-height:20px;padding:0 12px;height:48px;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">1 of 4</td></tr></tbody></table>
+</section>
+<section style="padding:24px 0;border-top:1px solid #E5E5EA">
+<h2 style="font-size:17px;line-height:22px;font-weight:600">Goal</h2>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px">
+<div style="font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.3px;font-variant-numeric:tabular-nums">6.2 <span style="font-size:15px;font-weight:500;color:#5C5C61">kg to go</span></div>
+<div style="font-size:13px;line-height:18px;color:#5C5C61">0.14 of 6.3 kg lost</div></div>
+<div style="height:8px;border-radius:4px;background:#E5E5EA;margin-top:10px" role="img" aria-label="2 percent of the weight goal reached"><div style="width:2%;height:8px;border-radius:4px;background:#0A6CE0"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;line-height:18px;color:#5C5C61;margin-top:6px"><span>84.7 kg, Dec 14</span><span>78.4 kg, Mar 1, 2027</span></div>
+<dl style="display:grid;grid-template-columns:1fr auto;row-gap:8px;margin:16px 0 0;font-size:15px;line-height:20px">
+<dt style="color:#5C5C61">Plan rate</dt><dd style="margin:0;text-align:right;font-variant-numeric:tabular-nums">−0.57 kg / week</dd>
+<dt style="color:#5C5C61">Actual rate</dt><dd style="margin:0;text-align:right;font-variant-numeric:tabular-nums">−0.07 kg / week</dd>
+<dt style="color:#5C5C61">Body fat goal</dt><dd style="margin:0;text-align:right;font-variant-numeric:tabular-nums">18.5% to 12%</dd>
+</dl>
+</section>
+</div>
+
+<div style="background:#E5E5EA" aria-hidden="true"></div>
+
+<div style="min-width:0">
+<div style="padding:24px 0"><section aria-labelledby="reco" style="background:#FFF8EB;border:1px solid #F5D9A6;border-radius:16px;padding:16px">
+<div style="display:flex;align-items:center;gap:8px"><span style="display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;white-space:nowrap;color:#9A4A00;background:#FFF1DB">Pending</span><span style="font-size:13px;line-height:18px;color:#5C5C61">Rule: cut stalled for 2 weeks</span></div>
+<h2 id="reco" style="font-size:17px;line-height:22px;font-weight:600;margin-top:8px">Weight has stopped moving</h2>
+<p style="font-size:15px;line-height:20px;margin-top:4px">Average weight is down 0.07 kg in 14 days. The plan needs about 1.1 kg. Calories and protein were on target, so the plan needs a small push.</p>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+<label for="opt1" style="display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:#fff;border:1px solid #0A6CE0;cursor:pointer"><input type="radio" id="opt1" name="fix" checked style="width:20px;height:20px;margin:0;accent-color:#0A6CE0;flex:none"><span><span style="display:block;font-size:15px;line-height:20px;font-weight:600">Lower calories by 150 a day</span><span style="display:block;font-size:13px;line-height:18px;color:#5C5C61">2,238 to 2,088 kcal. About 0.14 kg a week more.</span></span></label>
+<label for="opt2" style="display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:transparent;border:1px solid #E5E5EA;cursor:pointer"><input type="radio" id="opt2" name="fix"  style="width:20px;height:20px;margin:0;accent-color:#0A6CE0;flex:none"><span><span style="display:block;font-size:15px;line-height:20px;font-weight:600">Add one 30 minute cardio session</span><span style="display:block;font-size:13px;line-height:18px;color:#5C5C61">Keeps food the same. Burns about 250 kcal a session.</span></span></label>
+</div>
+<div style="margin-top:12px">
+<label for="kcal" style="display:block;font-size:13px;line-height:18px;color:#5C5C61;margin-bottom:4px">New daily calories</label>
+<div style="display:flex;align-items:center;gap:8px"><input id="kcal" type="text" inputmode="numeric" value="2,088" style="width:120px;height:44px;box-sizing:border-box;padding:0 12px;border:1px solid #D9D9DE;border-radius:10px;font-size:17px;background:#fff;font-variant-numeric:tabular-nums"><span style="font-size:13px;line-height:18px;color:#5C5C61">kcal. Carbs 261 g to 224 g. Protein and fat stay the same.</span></div>
+</div>
+<div style="display:flex;gap:8px;margin-top:16px">
+<button type="button" style="flex:1;height:44px;border:0;border-radius:12px;background:#0A6CE0;color:#fff;font-size:15px;font-weight:600;cursor:pointer">Approve and send to Chris</button>
+<button type="button" style="height:44px;padding:0 18px;border:0;border-radius:12px;background:#E6F0FC;color:#0859BB;font-size:15px;font-weight:600;cursor:pointer">Dismiss</button>
+</div>
+</section></div>
+<section style="padding:24px 0;border-top:1px solid #E5E5EA">
+<h2 style="font-size:17px;line-height:22px;font-weight:600">Latest measurements</h2>
+<dl style="display:grid;grid-template-columns:1fr auto;row-gap:0;margin:8px 0 0;font-size:15px;line-height:20px">
+<dt style="padding:12px 0;border-top:1px solid #E5E5EA;color:#5C5C61">Weight, Dec 28</dt><dd style="margin:0;padding:12px 0;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">84.56 kg</dd><dt style="padding:12px 0;border-top:1px solid #E5E5EA;color:#5C5C61">Body fat, Sep 28</dt><dd style="margin:0;padding:12px 0;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">18.5% <span style="display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;white-space:nowrap;color:#9A4A00;background:#FFF1DB">Measure again</span></dd><dt style="padding:12px 0;border-top:1px solid #E5E5EA;color:#5C5C61">Waist, Sep 28</dt><dd style="margin:0;padding:12px 0;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">88.6 cm <span style="display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;white-space:nowrap;color:#9A4A00;background:#FFF1DB">Measure again</span></dd><dt style="padding:12px 0;border-top:1px solid #E5E5EA;color:#5C5C61">Bench press, est. 1RM</dt><dd style="margin:0;padding:12px 0;border-top:1px solid #E5E5EA;text-align:right;font-variant-numeric:tabular-nums">101 kg</dd></dl>
+</section>
+<section style="padding:24px 0;border-top:1px solid #E5E5EA">
+<h2 style="font-size:17px;line-height:22px;font-weight:600">Health notes</h2>
+<ul style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+<li style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;line-height:20px"><span>PAR-Q+ screening</span><span style="display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;white-space:nowrap;color:#17692F;background:#E3F4E8">Cleared Dec 10</span></li>
+<li style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;line-height:20px"><span>Left shoulder impingement</span><span style="display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;white-space:nowrap;color:#9A4A00;background:#FFF1DB">Avoid overhead load</span></li>
+</ul>
+<p style="font-size:13px;line-height:18px;color:#5C5C61;margin-top:8px">The exercise library hides overhead barbell presses for Chris.</p>
+</section>
+</div>
+
+</div>
+</div>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1220}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

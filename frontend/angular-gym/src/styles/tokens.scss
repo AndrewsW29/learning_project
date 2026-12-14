@@ -1,0 +1,44 @@
+// Shared design tokens (constitution: UX & Design Standards). Source: docs/UX-UI/project/Main.dc.html.
+:root {
+  --color-accent: #0a6ce0;
+  --color-label: #111114;
+  --color-secondary: #5c5c61;
+  --color-background: #f2f2f7;
+  --color-card: #ffffff;
+  --color-separator: #d9d9de;
+
+  // Bright fills: rings, bars and dots only.
+  --color-on-track: #34c759;
+  --color-attention: #ff9f0a;
+  --color-safety: #ff453a;
+
+  // Status text pairs (contrast at least 4.5:1).
+  --chip-on-track-fg: #17692f;
+  --chip-on-track-bg: #e3f4e8;
+  --chip-attention-fg: #9a4a00;
+  --chip-attention-bg: #fff1db;
+  --chip-safety-fg: #b3261e;
+  --chip-safety-bg: #fde4e2;
+  --chip-info-fg: #0859bb;
+  --chip-info-bg: #e6f0fc;
+
+  --macro-protein: #0a6ce0;
+  --macro-carbs: #e8a200;
+  --macro-fat: #1ba39c;
+
+  --radius-card: 16px;
+  --radius-row: 12px;
+  --radius-chip: 999px;
+
+  --font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif;
+  --text-large-title: 700 34px/41px var(--font-family);
+  --text-title: 600 22px/28px var(--font-family);
+  --text-headline: 600 17px/22px var(--font-family);
+  --text-body: 400 17px/22px var(--font-family);
+  --text-subhead: 400 15px/20px var(--font-family);
+  --text-footnote: 400 13px/18px var(--font-family);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

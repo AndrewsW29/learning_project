@@ -1,0 +1,16 @@
+name: angular
+on:
+  push: { paths: ["frontend/angular-gym/**", ".github/workflows/angular.yml"] }
+  pull_request: { paths: ["frontend/angular-gym/**"] }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend/angular-gym } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: lts/*, cache: npm, cache-dependency-path: frontend/angular-gym/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:ci
+      - run: npm run build

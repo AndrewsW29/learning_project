@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: angular-bank
+  labels: { app: angular-bank }
+spec:
+  selector: { app: angular-bank }
+  ports: [{ port: 80, targetPort: 8080 }]

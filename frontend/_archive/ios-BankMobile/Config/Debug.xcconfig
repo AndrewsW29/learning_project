@@ -1,0 +1,2 @@
+// Gateway base URL for simulator runs; override in CI with API_BASE_URL.
+API_BASE_URL = http:/$()/localhost:89

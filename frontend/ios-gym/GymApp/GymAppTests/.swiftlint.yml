@@ -1,0 +1,7 @@
+# Tests carry long fixture strings and may crash on setup mistakes; app code keeps the strict rules.
+disabled_rules:
+  - force_try
+  - line_length
+  - type_name
+  - function_body_length
+  - type_body_length

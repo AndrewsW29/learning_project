@@ -1,0 +1,12 @@
+environment      = "dev"
+image_name       = "Ubuntu-22.04"
+flavor           = "m1.small"
+network_name     = "bank-dev-net"      # output network_name of deployment/platform for dev
+subnet_name      = "bank-dev-subnet"
+keypair_name     = "bank-dev-key"
+external_network = "public"
+allowed_cidr     = "0.0.0.0/0"         # restrict to CI and admin ranges
+# k3s_token is sensitive: pass TF_VAR_k3s_token, never commit it
+registry_endpoint = "192.168.0.11:5000"   # output registry_endpoint of deployment/platform
+registry_ca_pem   = "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n"
+private_ip       = "192.168.0.60"   # fixed address on the platform subnet (192.168.0.0/24)

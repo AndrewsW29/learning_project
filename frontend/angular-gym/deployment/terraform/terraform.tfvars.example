@@ -1,0 +1,2 @@
+# Use environments/<env>.tfvars.example as the template: cp environments/dev.tfvars.example environments/dev.tfvars
+# terraform plan -var-file=environments/dev.tfvars

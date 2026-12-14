@@ -1,0 +1,200 @@
+{
+  "realm": "gym",
+  "enabled": true,
+  "displayName": "Gym (dev only)",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "platform_admin"
+      },
+      {
+        "name": "gym_admin"
+      },
+      {
+        "name": "trainer"
+      },
+      {
+        "name": "nutritionist"
+      },
+      {
+        "name": "client"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "gym-app",
+      "name": "Gym apps (dev)",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:4200/*",
+        "gym://auth/callback",
+        "com.gym.app://auth/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "protocolMappers": [
+        {
+          "name": "gym_ids",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "gym_ids",
+            "claim.name": "gym_ids",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "platform_admin@dev.gym",
+      "email": "platform_admin@dev.gym",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Platform Admin",
+      "lastName": "Dev",
+      "realmRoles": [
+        "platform_admin"
+      ],
+      "attributes": {
+        "gym_ids": []
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-password",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "gym_admin@dev.gym",
+      "email": "gym_admin@dev.gym",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Gym Admin",
+      "lastName": "Dev",
+      "realmRoles": [
+        "gym_admin"
+      ],
+      "attributes": {
+        "gym_ids": [
+          "gym-a"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-password",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "trainer@dev.gym",
+      "email": "trainer@dev.gym",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Trainer",
+      "lastName": "Dev",
+      "realmRoles": [
+        "trainer"
+      ],
+      "attributes": {
+        "gym_ids": [
+          "gym-a"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-password",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "nutritionist@dev.gym",
+      "email": "nutritionist@dev.gym",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Nutritionist",
+      "lastName": "Dev",
+      "realmRoles": [
+        "nutritionist"
+      ],
+      "attributes": {
+        "gym_ids": [
+          "gym-a"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-password",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "client@dev.gym",
+      "email": "client@dev.gym",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Client",
+      "lastName": "Dev",
+      "realmRoles": [
+        "client"
+      ],
+      "attributes": {
+        "gym_ids": [
+          "gym-a"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-password",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "multi@dev.gym",
+      "email": "multi@dev.gym",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Multi",
+      "lastName": "Dev",
+      "realmRoles": [
+        "trainer",
+        "client"
+      ],
+      "attributes": {
+        "gym_ids": [
+          "gym-a",
+          "gym-b"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-password",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

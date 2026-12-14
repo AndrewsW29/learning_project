@@ -1,0 +1,2 @@
+// Production gateway URL is injected by CI; no value is stored in the repository.
+API_BASE_URL = https:/$()/api.example.invalid

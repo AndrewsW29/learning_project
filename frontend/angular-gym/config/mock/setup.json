@@ -1,0 +1,238 @@
+{
+  "uuid": "70c21125-8cd3-45df-be9c-656b9624c3de",
+  "lastMigration": 33,
+  "name": "Setup",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 8090,
+  "hostname": "192.168.2.14",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "d7cf0ccb-3bde-42bd-b008-e8e6802893c5",
+      "type": "http",
+      "documentation": "getAll",
+      "method": "get",
+      "endpoint": "users",
+      "responses": [
+        {
+          "uuid": "001f8259-5e51-4fad-bad1-cdcd85cbf587",
+          "body": "[\n  {\n    \"id\": \"1\",\n    \"name\": \"Andres\",\n    \"email\": \"a.silva@live.com\",\n    \"phone\": \"0969391810\",\n    \"address\": \"Linkon and maloway\"\n  },\n  {\n    \"id\": \"2\",\n    \"name\": \"Leoandro\",\n    \"email\": \"leoandro1@gmail.com\",\n    \"phone\": \"0979391910\",\n    \"address\": \"Linkon and halloway\"\n  },\n  {\n    \"id\": \"2\",\n    \"name\": \"Franklin\",\n    \"email\": \"franklin1@gmail.com\",\n    \"phone\": \"0986392810\",\n    \"address\": \"Stev street and melborne\"\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "3ce1e9f9-7c96-477d-8fa4-198733993e33",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "users",
+      "responses": [
+        {
+          "uuid": "488057e3-e3fb-4f0f-baa2-1148ab2ea2ae",
+          "body": "{\n  \"id\": \"2\",\n  \"name\": \"Franklin\",\n  \"email\": \"franklin1@gmail.com\",\n  \"phone\": \"0986392810\",\n  \"address\": \"Stev street and melborne\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "7a9e683a-12fb-4481-a54c-98da57a80c01",
+      "type": "http",
+      "documentation": "getById",
+      "method": "get",
+      "endpoint": "users/1",
+      "responses": [
+        {
+          "uuid": "af432d02-b3e8-4ec1-a8e5-8c112446178a",
+          "body": "{\n  \"id\": \"3\",\n  \"name\": \"Bruno\",\n  \"email\": \"a.bruno@live.com\",\n  \"phone\": \"0989599810\",\n  \"address\": \"Brooklyn and Jamaica\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "1be134e8-a80e-47a9-817c-3aee2f2bf814",
+      "type": "http",
+      "documentation": "delete",
+      "method": "delete",
+      "endpoint": "users/1",
+      "responses": [
+        {
+          "uuid": "e7b7f635-5272-4a6f-b573-9e1f934dce47",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "7a870b7b-51d9-4741-92f5-3c1ec79156e5",
+      "type": "http",
+      "documentation": "Update",
+      "method": "put",
+      "endpoint": "users/1",
+      "responses": [
+        {
+          "uuid": "cf4046e0-db6a-4fcc-8a01-564f68666582",
+          "body": "{\n  \"name\": \"Franklin\",\n  \"email\": \"franklin1@gmail.com\",\n  \"phone\": \"0986392810\",\n  \"address\": \"Stev street and melborne\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "d7cf0ccb-3bde-42bd-b008-e8e6802893c5"
+    },
+    {
+      "type": "route",
+      "uuid": "7a9e683a-12fb-4481-a54c-98da57a80c01"
+    },
+    {
+      "type": "route",
+      "uuid": "3ce1e9f9-7c96-477d-8fa4-198733993e33"
+    },
+    {
+      "type": "route",
+      "uuid": "7a870b7b-51d9-4741-92f5-3c1ec79156e5"
+    },
+    {
+      "type": "route",
+      "uuid": "1be134e8-a80e-47a9-817c-3aee2f2bf814"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "http://localhost:4200"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    },
+    {
+      "key": "Access-Control-Allow-Credentials",
+      "value": "true"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}

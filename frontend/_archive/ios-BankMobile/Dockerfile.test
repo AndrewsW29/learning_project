@@ -1,0 +1,7 @@
+# Runs the BankCore logic tests on Linux. No Swift toolchain is installed on the host (constitution VIII).
+FROM swift:6.0-jammy
+WORKDIR /pkg
+COPY Package.swift ./
+COPY Sources ./Sources
+COPY Tests ./Tests
+CMD ["swift", "test"]

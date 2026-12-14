@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: angular-bank
+  labels: { app: angular-bank }
+spec:
+  selector: { matchLabels: { app: angular-bank } }
+  template:
+    metadata:
+      labels: { app: angular-bank }
+      annotations:
+        bank/config-hash: "unset"   # set by deploy from the rendered Barbican config, so a changed value restarts the pods
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 101 }
+      containers:
+        - name: web
+          image: angular-bank:placeholder   # registry and tag are set by the overlay images block
+          ports: [{ containerPort: 8080 }]
+          envFrom:
+            - configMapRef: { name: angular-bank-config }
+            - configMapRef: { name: angular-bank-env }
+          readinessProbe: { httpGet: { path: /, port: 8080 }, periodSeconds: 10 }
+          livenessProbe: { httpGet: { path: /, port: 8080 }, initialDelaySeconds: 10, periodSeconds: 20 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 200m, memory: 128Mi }

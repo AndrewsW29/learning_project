@@ -1,0 +1,25 @@
+#cloud-config
+package_update: true
+packages: [curl]
+write_files:
+  - path: /etc/rancher/k3s/registries.yaml
+    permissions: "0600"
+    encoding: b64
+    content: ${registries_b64}
+  - path: /etc/rancher/k3s/registry-ca.crt
+    permissions: "0644"
+    encoding: b64
+    content: ${registry_ca_b64}
+  - path: /var/lib/rancher/k3s/server/manifests/ci-rbac.yaml
+    permissions: "0600"
+    encoding: b64
+    content: ${ci_rbac_b64}
+runcmd:
+%{ if mount_data ~}
+  - |
+    dev=$(ls /dev/disk/by-id/virtio-* 2>/dev/null | grep -v part | tail -1)
+    if [ -n "$dev" ] && ! blkid "$dev" >/dev/null 2>&1; then mkfs.ext4 "$dev"; fi
+    mkdir -p /var/lib/rancher/k3s/storage
+    [ -n "$dev" ] && mount "$dev" /var/lib/rancher/k3s/storage && echo "$dev /var/lib/rancher/k3s/storage ext4 defaults,nofail 0 2" >> /etc/fstab
+%{ endif ~}
+  - curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION='${k3s_version}' K3S_TOKEN='${k3s_token}' sh -s - server --write-kubeconfig-mode 644 --secrets-encryption --tls-san ${floating_ip}

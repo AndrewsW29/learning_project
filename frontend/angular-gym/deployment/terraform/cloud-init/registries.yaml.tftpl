@@ -1,0 +1,8 @@
+mirrors:
+  "${registry_endpoint}":
+    endpoint:
+      - "https://${registry_endpoint}"
+configs:
+  "${registry_endpoint}":
+    tls:
+      ca_file: /etc/rancher/k3s/registry-ca.crt
