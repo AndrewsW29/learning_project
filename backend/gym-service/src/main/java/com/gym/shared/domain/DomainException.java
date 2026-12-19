@@ -13,10 +13,26 @@ public class DomainException extends RuntimeException {
   }
 
   private final Kind kind;
+  private final String field;
 
   protected DomainException(Kind kind, String message) {
+    this(kind, message, null);
+  }
+
+  protected DomainException(Kind kind, String message, String field) {
     super(message);
     this.kind = kind;
+    this.field = field;
+  }
+
+  /** The request field that was wrong, or null when the failure is not about one field. */
+  public String field() {
+    return field;
+  }
+
+  /** A 422 that names the field, so clients can show the message next to it. */
+  public static DomainException invalidField(String field, String message) {
+    return new DomainException(Kind.UNPROCESSABLE, message, field);
   }
 
   public Kind kind() {

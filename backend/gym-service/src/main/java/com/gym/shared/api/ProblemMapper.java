@@ -56,7 +56,11 @@ public final class ProblemMapper {
           case CONFLICT -> CONFLICT;
           case UNPROCESSABLE -> UNPROCESSABLE;
         };
-    return problem(status, title(status), error.getMessage(), traceId, List.of());
+    List<FieldError> fields =
+        error.field() == null
+            ? List.of()
+            : List.of(new FieldError(error.field(), "invalid", error.getMessage()));
+    return problem(status, title(status), error.getMessage(), traceId, fields);
   }
 
   private static Problem fromViolations(ConstraintViolationException error, String traceId) {

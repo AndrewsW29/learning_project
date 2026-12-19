@@ -7,6 +7,7 @@ final class AppEnvironment: ObservableObject {
     let api: APIClient
     let syncQueue: SyncQueue
     let notifications: NotificationsViewModel
+    let profile: ProfileViewModel
     let devices: DeviceRegistrar
     private let tokenStore: TokenStore
     private let oidc: OIDCClient
@@ -21,6 +22,7 @@ final class AppEnvironment: ObservableObject {
         api = client
         oidc = OIDCClient(config: config, launcher: SystemWebAuthLauncher())
         notifications = NotificationsViewModel(api: client, gymId: { session.activeGymId })
+        profile = ProfileViewModel(api: client)
         devices = DeviceRegistrar(api: client)
         syncQueue = SyncQueue(store: FileOutboxStore(url: Self.outboxURL)) { request in
             let apiRequest = APIRequest(method: request.method, path: request.path, body: request.body)

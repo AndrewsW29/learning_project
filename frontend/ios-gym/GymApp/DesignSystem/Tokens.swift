@@ -35,13 +35,33 @@ enum Tokens {
         static let row: CGFloat = 12
     }
 
+    /// The design scale (size at the default text size). Every style grows and shrinks with the person's
+    /// Dynamic Type setting, so text stays readable for everyone.
     enum Typography {
-        static let largeTitle = Font.system(size: 34, weight: .bold)
-        static let title = Font.system(size: 22, weight: .semibold)
-        static let headline = Font.system(size: 17, weight: .semibold)
-        static let body = Font.system(size: 17, weight: .regular)
-        static let subhead = Font.system(size: 15, weight: .regular)
-        static let footnote = Font.system(size: 13, weight: .regular)
+        struct Spec: Equatable {
+            let size: CGFloat
+            let weight: UIFont.Weight
+            let style: UIFont.TextStyle
+        }
+
+        static let largeTitleSpec = Spec(size: 34, weight: .bold, style: .largeTitle)
+        static let titleSpec = Spec(size: 22, weight: .semibold, style: .title2)
+        static let headlineSpec = Spec(size: 17, weight: .semibold, style: .headline)
+        static let bodySpec = Spec(size: 17, weight: .regular, style: .body)
+        static let subheadSpec = Spec(size: 15, weight: .regular, style: .subheadline)
+        static let footnoteSpec = Spec(size: 13, weight: .regular, style: .footnote)
+
+        static func scaled(_ spec: Spec) -> Font {
+            let base = UIFont.systemFont(ofSize: spec.size, weight: spec.weight)
+            return Font(UIFontMetrics(forTextStyle: spec.style).scaledFont(for: base))
+        }
+
+        static var largeTitle: Font { scaled(largeTitleSpec) }
+        static var title: Font { scaled(titleSpec) }
+        static var headline: Font { scaled(headlineSpec) }
+        static var body: Font { scaled(bodySpec) }
+        static var subhead: Font { scaled(subheadSpec) }
+        static var footnote: Font { scaled(footnoteSpec) }
     }
 }
 

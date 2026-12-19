@@ -26,6 +26,10 @@ struct APIRequest {
         APIRequest(method: "PUT", path: path, body: body)
     }
 
+    static func patch(_ path: String, body: Data) -> APIRequest {
+        APIRequest(method: "PATCH", path: path, body: body)
+    }
+
     static func post(_ path: String, body: Data? = nil) -> APIRequest {
         APIRequest(method: "POST", path: path, body: body)
     }

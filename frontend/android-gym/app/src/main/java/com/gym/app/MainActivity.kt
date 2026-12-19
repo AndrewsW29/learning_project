@@ -18,6 +18,8 @@ import com.gym.app.core.auth.OidcClient
 import com.gym.app.core.auth.TokenStore
 import com.gym.app.features.notifications.NotificationsApi
 import com.gym.app.features.notifications.NotificationsViewModel
+import com.gym.app.features.profile.ProfileApi
+import com.gym.app.features.profile.ProfileViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -34,6 +36,15 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var notificationsApi: NotificationsApi
 
+    @Inject lateinit var profileApi: ProfileApi
+
+    private val profile: ProfileViewModel by viewModels {
+        object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = ProfileViewModel(profileApi) as T
+        }
+    }
+
     private val notifications: NotificationsViewModel by viewModels {
         object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
@@ -48,7 +59,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val signedIn by session.signedIn.collectAsState()
-            if (signedIn) RootScreen(notifications) else SignInScreen(signInMessage, onSignIn = ::signIn)
+            if (signedIn) RootScreen(notifications, profile) else SignInScreen(signInMessage, onSignIn = ::signIn)
         }
     }
 

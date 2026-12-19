@@ -17,7 +17,6 @@ import com.gym.app.core.sync.GymDatabase
 import com.gym.app.core.sync.OutboxSender
 import com.gym.app.core.sync.RoomOutboxStore
 import com.gym.app.core.sync.SyncQueue
-import com.gym.app.features.notifications.NotificationsApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -66,9 +65,6 @@ object AppModule {
         db: GymDatabase,
         http: OkHttpClient,
     ): SyncQueue = SyncQueue(RoomOutboxStore(db.outbox()), OutboxSender(http, apiBase)::send)
-
-    @Provides @Singleton
-    fun notificationsApi(retrofit: Retrofit): NotificationsApi = retrofit.create(NotificationsApi::class.java)
 
     @Provides @Singleton
     fun deviceRegistrar(

@@ -80,6 +80,11 @@ class InjuryServiceTest {
             public void save(Injury injury) {
               stored.replaceAll(i -> i.id().equals(injury.id()) ? injury : i);
             }
+
+            @Override
+            public java.util.Set<String> activeRegions(UUID clientId) {
+              return java.util.Set.of();
+            }
           },
           new Notifier(
               new NotificationRepository() {

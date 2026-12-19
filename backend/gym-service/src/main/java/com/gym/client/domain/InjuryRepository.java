@@ -3,6 +3,7 @@ package com.gym.client.domain;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 public interface InjuryRepository {
@@ -18,4 +19,7 @@ public interface InjuryRepository {
   Optional<Injury> find(UUID clientId, UUID injuryId);
 
   void save(Injury injury);
+
+  /** Body regions of the injuries that are not resolved (active or recovering). */
+  Set<String> activeRegions(UUID clientId);
 }

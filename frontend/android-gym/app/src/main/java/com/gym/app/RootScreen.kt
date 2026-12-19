@@ -38,6 +38,8 @@ import com.gym.app.designsystem.GymColors
 import com.gym.app.designsystem.MinTouchTarget
 import com.gym.app.features.notifications.NotificationsScreen
 import com.gym.app.features.notifications.NotificationsViewModel
+import com.gym.app.features.profile.ProfileScreen
+import com.gym.app.features.profile.ProfileViewModel
 
 private data class Destination(val label: String, val icon: ImageVector)
 
@@ -50,10 +52,13 @@ private val destinations =
 
 /** Bottom navigation shell: Today, Workout, Nutrition (the boards that exist for Android). */
 @Composable
-fun RootScreen(notifications: NotificationsViewModel) {
+fun RootScreen(
+    notifications: NotificationsViewModel,
+    profile: ProfileViewModel,
+) {
     var selected by rememberSaveable { mutableIntStateOf(0) }
     Scaffold(
-        topBar = { NotificationsBell(notifications) },
+        topBar = { TopActions(notifications, profile) },
         bottomBar = {
             NavigationBar {
                 destinations.forEachIndexed { index, destination ->
@@ -74,6 +79,29 @@ fun RootScreen(notifications: NotificationsViewModel) {
     }
 }
 
+/** Top bar actions: profile and settings, and the notification bell. */
+@Composable
+private fun TopActions(
+    notifications: NotificationsViewModel,
+    profile: ProfileViewModel,
+) {
+    var profileOpen by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.End) {
+        TextButton(onClick = { profileOpen = true }, modifier = Modifier.heightIn(min = MinTouchTarget)) {
+            Text("Profile")
+        }
+        NotificationsBell(notifications)
+    }
+    if (profileOpen) {
+        AlertDialog(
+            onDismissRequest = { profileOpen = false },
+            confirmButton = { TextButton(onClick = { profileOpen = false }) { Text("Close") } },
+            title = { Text("Profile") },
+            text = { Column { ProfileScreen(profile) } },
+        )
+    }
+}
+
 /** Bell with the unread count; opens the list. */
 @Composable
 private fun NotificationsBell(viewModel: NotificationsViewModel) {
@@ -81,7 +109,7 @@ private fun NotificationsBell(viewModel: NotificationsViewModel) {
     val state by viewModel.state.collectAsState()
     LaunchedEffect(Unit) { viewModel.load() }
     val unread = remember(state) { viewModel.unreadCount() }
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.End) {
+    Row {
         TextButton(
             onClick = { open = true },
             modifier =

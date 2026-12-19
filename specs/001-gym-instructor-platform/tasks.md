@@ -114,54 +114,54 @@
 
 ### US1 / F-02 Create and manage a gym (tenant)
 **Independent test**: platform admin creates a gym (201), duplicate gives 409, gym admin gets 403 on create/delete, delete soft-deletes.
-- [ ] T065 [P] [US1] (F-02) Write failing tests for gym CRUD, 409, 403, soft delete and cross-gym 404 in `backend/gym-service/src/test/java/com/gym/identity/GymResourceTest.java`
-- [ ] T066 [US1] (F-02) Implement the `Gym` aggregate, use cases and `GymResource` in `backend/gym-service/src/main/java/com/gym/identity/` (domain, application, infrastructure, api)
-- [ ] T067 [US1] (F-02) Create a board for gym settings in `docs/UX-UI/project/web-gym-settings.dc.html` and add it to `canvas.json` (FEATURE.md open item 4)
-- [ ] T068 [US1] (F-02) Build the gyms list and gym form (platform admin only) with tests in `frontend/angular-gym/src/app/features/gyms/`
+- [X] T065 [P] [US1] (F-02) Write failing tests for gym CRUD, 409, 403, soft delete and cross-gym 404 in `backend/gym-service/src/test/java/com/gym/identity/GymResourceTest.java`
+- [X] T066 [US1] (F-02) Implement the `Gym` aggregate, use cases and `GymResource` in `backend/gym-service/src/main/java/com/gym/identity/` (domain, application, infrastructure, api)
+- [X] T067 [US1] (F-02) Create a board for gym settings in `docs/UX-UI/project/web-gym-settings.dc.html` and add it to `canvas.json` (FEATURE.md open item 4)
+- [X] T068 [US1] (F-02) Build the gyms list and gym form (platform admin only) with tests in `frontend/angular-gym/src/app/features/gyms/`
 
 ### US1 / F-01 View and update my profile
 **Independent test**: sign in, `GET /me` shows name and roles, switch to imperial, `PATCH /me` returns 200, weights show in lb.
-- [ ] T069 [P] [US1] (F-01) Write failing tests for `GET/PATCH /me` (200, 401, 422 unknown unit) in `backend/gym-service/src/test/java/com/gym/identity/MeResourceTest.java`
-- [ ] T070 [US1] (F-01) Implement `User` and `Membership` aggregates and the `UpdateProfile` use case in `backend/gym-service/src/main/java/com/gym/identity/domain/` and `.../application/UpdateProfile.java`
-- [ ] T071 [US1] (F-01) Implement persistence and `MeResource` in `backend/gym-service/src/main/java/com/gym/identity/infrastructure/` and `.../api/MeResource.java`
-- [ ] T072 [P] [US1] (F-01) Build the profile and units settings page with unit conversion helper (stored metric, display lb) and tests in `frontend/angular-gym/src/app/features/profile/`
-- [ ] T073 [P] [US1] (F-01) Build the profile and settings screen with a units toggle and tests in `frontend/ios-gym/GymApp/Features/Profile/`
-- [ ] T074 [P] [US1] (F-01) Build the profile and settings screen with a units toggle and tests in `frontend/android-gym/app/src/main/java/com/gym/app/features/profile/`
+- [X] T069 [P] [US1] (F-01) Write failing tests for `GET/PATCH /me` (200, 401, 422 unknown unit) in `backend/gym-service/src/test/java/com/gym/identity/MeResourceTest.java`
+- [X] T070 [US1] (F-01) Implement `User` and `Membership` aggregates and the `UpdateProfile` use case in `backend/gym-service/src/main/java/com/gym/identity/domain/` and `.../application/UpdateProfile.java`
+- [X] T071 [US1] (F-01) Implement persistence and `MeResource` in `backend/gym-service/src/main/java/com/gym/identity/infrastructure/` and `.../api/MeResource.java`
+- [X] T072 [P] [US1] (F-01) Build the profile and units settings page with unit conversion helper (stored metric, display lb) and tests in `frontend/angular-gym/src/app/features/profile/`
+- [X] T073 [P] [US1] (F-01) Build the profile and settings screen with a units toggle and tests in `frontend/ios-gym/GymApp/Features/Profile/`
+- [X] T074 [P] [US1] (F-01) Build the profile and settings screen with a units toggle and tests in `frontend/android-gym/app/src/main/java/com/gym/app/features/profile/`
 
 ### US1 / F-03 Invite and manage staff members
 **Independent test**: gym admin invites a trainer (201, shows "invited"), second invite gives 409, trainer gets 403, deactivate removes access.
-- [ ] T075 [P] [US1] (F-03) Write failing tests for `/members` (201, 409, 403, 422 invalid role, deactivate) in `backend/gym-service/src/test/java/com/gym/identity/MemberResourceTest.java`
-- [ ] T076 [US1] (F-03) Implement the invitation and membership use cases (roles live on the membership) in `backend/gym-service/src/main/java/com/gym/identity/application/InviteMember.java` and `ChangeMembership.java`
-- [ ] T077 [US1] (F-03) Implement `MemberResource` and persistence in `backend/gym-service/src/main/java/com/gym/identity/`
-- [ ] T078 [US1] (F-03) Build the staff list and invite dialog under "Gym settings" with tests in `frontend/angular-gym/src/app/features/gym-settings/members/`
+- [X] T075 [P] [US1] (F-03) Write failing tests for `/members` (201, 409, 403, 422 invalid role, deactivate) in `backend/gym-service/src/test/java/com/gym/identity/MemberResourceTest.java`
+- [X] T076 [US1] (F-03) Implement the invitation and membership use cases (roles live on the membership) in `backend/gym-service/src/main/java/com/gym/identity/application/InviteMember.java` and `ChangeMembership.java`
+- [X] T077 [US1] (F-03) Implement `MemberResource` and persistence in `backend/gym-service/src/main/java/com/gym/identity/`
+- [X] T078 [US1] (F-03) Build the staff list and invite dialog under "Gym settings" with tests in `frontend/angular-gym/src/app/features/gym-settings/members/`
 
 ### US1 / F-05 Create and edit a client
 **Independent test**: create a client (201), height 90 gives 422, duplicate gives 409, trainer-not-assigned gives 403/404, delete writes audit row.
-- [ ] T079 [P] [US1] (F-05) Write failing tests for client CRUD, 422 (height 100-250, non-client membership), 409, audit on staff read in `backend/gym-service/src/test/java/com/gym/client/ClientResourceTest.java`
-- [ ] T080 [US1] (F-05) Implement the `Client` aggregate with profile value objects (height, sex used for calculations, equipment, activity level) in `backend/gym-service/src/main/java/com/gym/client/domain/Client.java`
-- [ ] T081 [US1] (F-05) Implement create, update, soft-delete use cases and `ClientResource` CRUD in `backend/gym-service/src/main/java/com/gym/client/`
-- [ ] T082 [US1] (F-05) Build the client form (field label "Sex used for calculations", separate from gender) and the clients list/detail shell with tests in `frontend/angular-gym/src/app/features/clients/`
+- [X] T079 [P] [US1] (F-05) Write failing tests for client CRUD, 422 (height 100-250, non-client membership), 409, audit on staff read in `backend/gym-service/src/test/java/com/gym/client/ClientResourceTest.java`
+- [X] T080 [US1] (F-05) Implement the `Client` aggregate with profile value objects (height, sex used for calculations, equipment, activity level) in `backend/gym-service/src/main/java/com/gym/client/domain/Client.java`
+- [X] T081 [US1] (F-05) Implement create, update, soft-delete use cases and `ClientResource` CRUD in `backend/gym-service/src/main/java/com/gym/client/`
+- [X] T082 [US1] (F-05) Build the client form (field label "Sex used for calculations", separate from gender) and the clients list/detail shell with tests in `frontend/angular-gym/src/app/features/clients/`
 
 ### US1 / F-06 Assign a trainer or nutritionist to a client
 **Independent test**: admin assigns a trainer (201) and the trainer sees the client; assigning a client membership gives 422; ending keeps history.
-- [ ] T083 [P] [US1] (F-06) Write failing tests for `/clients/{id}/staff` (201, 422, end assignment, 403) in `backend/gym-service/src/test/java/com/gym/client/StaffAssignmentResourceTest.java`
-- [ ] T084 [US1] (F-06) Implement `StaffAssignment` and use cases, and enforce assignment scoping for trainers in `backend/gym-service/src/main/java/com/gym/client/`
-- [ ] T085 [US1] (F-06) Build the assignments panel on client detail with tests in `frontend/angular-gym/src/app/features/clients/staff-assignments/`
+- [X] T083 [P] [US1] (F-06) Write failing tests for `/clients/{id}/staff` (201, 422, end assignment, 403) in `backend/gym-service/src/test/java/com/gym/client/StaffAssignmentResourceTest.java`
+- [X] T084 [US1] (F-06) Implement `StaffAssignment` and use cases, and enforce assignment scoping for trainers in `backend/gym-service/src/main/java/com/gym/client/`
+- [X] T085 [US1] (F-06) Build the assignments panel on client detail with tests in `frontend/angular-gym/src/app/features/clients/staff-assignments/`
 
 ### US1 / F-07 Complete a health screening (PAR-Q+)
 **Independent test**: all "no" returns 201 with no clearance needed; any "yes" flags clearance; missing signature date gives 422.
-- [ ] T086 [P] [US1] (F-07) Write failing tests for `/screenings` (all-no, any-yes, missing signature 422, client isolation 404) in `backend/gym-service/src/test/java/com/gym/client/ScreeningResourceTest.java`
-- [ ] T087 [US1] (F-07) Implement the `Screening` aggregate and `clearance_required` rule (store full answers) in `backend/gym-service/src/main/java/com/gym/client/domain/Screening.java` and application use case
-- [ ] T088 [US1] (F-07) Implement `ScreeningResource` in `backend/gym-service/src/main/java/com/gym/client/api/ScreeningResource.java`
-- [ ] T089 [P] [US1] (F-07) Build the PAR-Q+ form on a coach's behalf with tests in `frontend/angular-gym/src/app/features/clients/screening/`
-- [ ] T090 [P] [US1] (F-07) Build the PAR-Q+ questionnaire screen with tests in `frontend/ios-gym/GymApp/Features/Health/ScreeningView.swift`
+- [X] T086 [P] [US1] (F-07) Write failing tests for `/screenings` (all-no, any-yes, missing signature 422, client isolation 404) in `backend/gym-service/src/test/java/com/gym/client/ScreeningResourceTest.java`
+- [X] T087 [US1] (F-07) Implement the `Screening` aggregate and `clearance_required` rule (store full answers) in `backend/gym-service/src/main/java/com/gym/client/domain/Screening.java` and application use case
+- [X] T088 [US1] (F-07) Implement `ScreeningResource` in `backend/gym-service/src/main/java/com/gym/client/api/ScreeningResource.java`
+- [X] T089 [P] [US1] (F-07) Build the PAR-Q+ form on a coach's behalf with tests in `frontend/angular-gym/src/app/features/clients/screening/`
+- [X] T090 [P] [US1] (F-07) Build the PAR-Q+ questionnaire screen with tests in `frontend/ios-gym/GymApp/Features/Health/ScreeningView.swift`
 
 ### US1 / F-08 Record medical clearance
 **Independent test**: record clearance on a flagged screening (200, flag gone); again gives 409; nutritionist gets 403; audit row written.
-- [ ] T091 [P] [US1] (F-08) Write failing tests for `POST .../clearance` (200, 409, 422, 403) in `backend/gym-service/src/test/java/com/gym/client/ClearanceResourceTest.java`
-- [ ] T092 [US1] (F-08) Implement `RecordClearance` use case with audit and the program/session start block for flagged clients in `backend/gym-service/src/main/java/com/gym/client/application/RecordClearance.java`
-- [ ] T093 [US1] (F-08) Build the "Safety" card and "Request clearance" / record clearance dialog in `frontend/angular-gym/src/app/features/clients/safety/`
-- [ ] T094 [US1] Accessibility check of every US1 screen (contrast, focus order, screen reader labels, 44 pt / 48 dp targets) and fix findings; record in `docs/qa/a11y-us1.md`
+- [X] T091 [P] [US1] (F-08) Write failing tests for `POST .../clearance` (200, 409, 422, 403) in `backend/gym-service/src/test/java/com/gym/client/ClearanceResourceTest.java`
+- [X] T092 [US1] (F-08) Implement `RecordClearance` use case with audit and the program/session start block for flagged clients in `backend/gym-service/src/main/java/com/gym/client/application/RecordClearance.java`
+- [X] T093 [US1] (F-08) Build the "Safety" card and "Request clearance" / record clearance dialog in `frontend/angular-gym/src/app/features/clients/safety/`
+- [X] T094 [US1] Accessibility check of every US1 screen (contrast, focus order, screen reader labels, 44 pt / 48 dp targets) and fix findings; record in `docs/qa/a11y-us1.md`
 
 ---
 
@@ -169,15 +169,15 @@
 
 ### US2 / F-18 Browse the exercise library with injury filtering
 **Independent test**: with a shoulder injury and the toggle on, overhead presses are hidden; off, they show "Avoid for Chris" with the reason; equipment filter applies.
-- [ ] T095 [P] [US2] (F-18) Write failing tests for `GET /exercises` with client-aware filtering, `/muscles`, `/equipment` in `backend/gym-service/src/test/java/com/gym/training/ExerciseSearchResourceTest.java`
-- [ ] T096 [US2] (F-18) Implement exercise search with contraindication and equipment filters in `backend/gym-service/src/main/java/com/gym/training/application/SearchExercises.java` and `ExerciseResource`
-- [ ] T097 [US2] (F-18) Build the add-exercise panel (search, "Hide exercises Chris should avoid", "Safe for Chris", "Add anyway" confirmation that records the choice) per `web-program.dc.html` in `frontend/angular-gym/src/app/features/programs/exercise-picker/`
+- [X] T095 [P] [US2] (F-18) Write failing tests for `GET /exercises` with client-aware filtering, `/muscles`, `/equipment` in `backend/gym-service/src/test/java/com/gym/training/ExerciseSearchResourceTest.java`
+- [X] T096 [US2] (F-18) Implement exercise search with contraindication and equipment filters in `backend/gym-service/src/main/java/com/gym/training/application/SearchExercises.java` and `ExerciseResource`
+- [X] T097 [US2] (F-18) Build the add-exercise panel (search, "Hide exercises Chris should avoid", "Safe for Chris", "Add anyway" confirmation that records the choice) per `web-program.dc.html` in `frontend/angular-gym/src/app/features/programs/exercise-picker/`
 
 ### US2 / F-19 Create, clone and retire exercises
 **Independent test**: platform exercise edit gives 403, clone gives 201, missing primary muscle gives 422, retire keeps past logs.
-- [ ] T098 [P] [US2] (F-19) Write failing tests for exercise create, patch, delete, clone in `backend/gym-service/src/test/java/com/gym/training/ExerciseResourceTest.java`
-- [ ] T099 [US2] (F-19) Implement `Exercise` aggregate, clone and retire use cases in `backend/gym-service/src/main/java/com/gym/training/`
-- [ ] T100 [US2] (F-19) Build the exercise library page and form in `frontend/angular-gym/src/app/features/exercises/`
+- [X] T098 [P] [US2] (F-19) Write failing tests for exercise create, patch, delete, clone in `backend/gym-service/src/test/java/com/gym/training/ExerciseResourceTest.java`
+- [X] T099 [US2] (F-19) Implement `Exercise` aggregate, clone and retire use cases in `backend/gym-service/src/main/java/com/gym/training/`
+- [X] T100 [US2] (F-19) Build the exercise library page and form in `frontend/angular-gym/src/app/features/exercises/`
 
 ### US2 / F-20 Build a program
 **Independent test**: new exercise starts at 3 x 8-12 @ 2 RIR, weekly sets per muscle flag low/high without blocking, rep_min>rep_max gives 422, leaving unsaved prompts, 500 keeps edits.

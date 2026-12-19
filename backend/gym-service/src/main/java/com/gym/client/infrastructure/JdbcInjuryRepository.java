@@ -14,8 +14,10 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 @ApplicationScoped
@@ -107,6 +109,25 @@ public class JdbcInjuryRepository implements InjuryRepository {
       }
     } catch (SQLException e) {
       throw new IllegalStateException("Could not read the injury", e);
+    }
+  }
+
+  @Override
+  public Set<String> activeRegions(UUID clientId) {
+    String sql =
+        "select distinct body_region::text from client_injuries where client_id = ? and status <> 'resolved'";
+    try (Connection c = dataSource.getConnection();
+        PreparedStatement s = c.prepareStatement(sql)) {
+      s.setObject(1, clientId);
+      Set<String> regions = new HashSet<>();
+      try (ResultSet rs = s.executeQuery()) {
+        while (rs.next()) {
+          regions.add(rs.getString(1));
+        }
+      }
+      return regions;
+    } catch (SQLException e) {
+      throw new IllegalStateException("Could not read injuries", e);
     }
   }
 

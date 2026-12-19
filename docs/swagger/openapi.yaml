@@ -8123,6 +8123,13 @@ components:
           description: Tenant. NULL on a row means a platform default shared by every gym.
           example: 10000000-0000-0000-0000-000000000001
           readOnly: true
+        client_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+          description: The client profile id when this is a client membership, otherwise null. Used in every /clients/{client_id} path.
+          example: 40000000-0000-0000-0000-000000000001
         user_id:
           type: string
           format: uuid
@@ -12444,6 +12451,12 @@ components:
                 type: double_progression
                 increment_kg: 2.5
               notes: null
+        weekly_volume:
+          type: array
+          readOnly: true
+          description: Hard sets per muscle for each week of the program (primary muscle counts 1, secondary 0.5), with a flag against the training style band (10 to 20 when the program has no style). A low or high flag never blocks saving.
+          items:
+            $ref: '#/components/schemas/ProgramMuscleVolume'
       required:
       - id
       - gym_id
@@ -12490,6 +12503,34 @@ components:
               type: double_progression
               increment_kg: 2.5
             notes: null
+    ProgramMuscleVolume:
+      type: object
+      required:
+      - week_no
+      - muscle_id
+      - muscle_code
+      - muscle_name
+      - sets
+      - status
+      properties:
+        week_no:
+          type: integer
+        muscle_id:
+          type: integer
+        muscle_code:
+          type: string
+        muscle_name:
+          type: string
+        sets:
+          type: number
+          description: Hard sets this week; a secondary muscle counts half.
+          example: 12.5
+        status:
+          type: string
+          enum:
+          - low
+          - ok
+          - high
     ProgramCreate:
       type: object
       x-table: programs
