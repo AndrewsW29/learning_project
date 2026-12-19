@@ -86,24 +86,61 @@ public record Program(
           "is_template", "A template has no client, and a program for a client is not a template.");
     }
     return new Program(
-        UUID.randomUUID(), gymId, d.clientId(), name(d.name()), goal(d.goalType()), d.trainingStyleId(),
-        weeks(d.weeks()), template, null, status(d.status() == null ? DRAFT : d.status()), d.startDate(),
-        createdBy, now, now, List.of());
+        UUID.randomUUID(),
+        gymId,
+        d.clientId(),
+        name(d.name()),
+        goal(d.goalType()),
+        d.trainingStyleId(),
+        weeks(d.weeks()),
+        template,
+        null,
+        status(d.status() == null ? DRAFT : d.status()),
+        d.startDate(),
+        createdBy,
+        now,
+        now,
+        List.of());
   }
 
   public Program change(Edit e, Instant now) {
     return new Program(
-        id, gymId, clientId, name(e.name().or(name)), goal(e.goalType().or(goalType)),
-        e.trainingStyleId().or(trainingStyleId), weeks(e.weeks().or(weeks)), template, clonedFrom,
-        status(e.status().or(status)), e.startDate().or(startDate), createdBy, createdAt, now, days);
+        id,
+        gymId,
+        clientId,
+        name(e.name().or(name)),
+        goal(e.goalType().or(goalType)),
+        e.trainingStyleId().or(trainingStyleId),
+        weeks(e.weeks().or(weeks)),
+        template,
+        clonedFrom,
+        status(e.status().or(status)),
+        e.startDate().or(startDate),
+        createdBy,
+        createdAt,
+        now,
+        days);
   }
 
   /** The days replaced as one unit. Every exercise must be one the gym can use. */
   public Program withDays(List<Day> newDays, Set<UUID> usableExercises, Instant now) {
     validate(newDays, usableExercises);
     return new Program(
-        id, gymId, clientId, name, goalType, trainingStyleId, weeks, template, clonedFrom, status,
-        startDate, createdBy, createdAt, now, List.copyOf(newDays));
+        id,
+        gymId,
+        clientId,
+        name,
+        goalType,
+        trainingStyleId,
+        weeks,
+        template,
+        clonedFrom,
+        status,
+        startDate,
+        createdBy,
+        createdAt,
+        now,
+        List.copyOf(newDays));
   }
 
   /** A copy for a client (or as a template when the client is null), not yet active. */
@@ -112,14 +149,39 @@ public record Program(
     for (Day d : days) {
       List<Line> lines = new ArrayList<>();
       for (Line l : d.lines()) {
-        lines.add(new Line(UUID.randomUUID(), l.exerciseId(), l.position(), l.sets(), l.repMin(), l.repMax(),
-            l.targetRir(), l.restSec(), l.tempo(), l.supersetGroup(), l.progressionRule(), l.notes()));
+        lines.add(
+            new Line(
+                UUID.randomUUID(),
+                l.exerciseId(),
+                l.position(),
+                l.sets(),
+                l.repMin(),
+                l.repMax(),
+                l.targetRir(),
+                l.restSec(),
+                l.tempo(),
+                l.supersetGroup(),
+                l.progressionRule(),
+                l.notes()));
       }
       copy.add(new Day(UUID.randomUUID(), d.weekNo(), d.dayNo(), d.label(), List.copyOf(lines)));
     }
     return new Program(
-        UUID.randomUUID(), gymId, targetClient, newName == null ? name : name(newName), goalType,
-        trainingStyleId, weeks, targetClient == null, id, DRAFT, null, by, now, now, List.copyOf(copy));
+        UUID.randomUUID(),
+        gymId,
+        targetClient,
+        newName == null ? name : name(newName),
+        goalType,
+        trainingStyleId,
+        weeks,
+        targetClient == null,
+        id,
+        DRAFT,
+        null,
+        by,
+        now,
+        now,
+        List.copyOf(copy));
   }
 
   public boolean isActive() {
@@ -196,7 +258,8 @@ public record Program(
 
   private static String goal(String value) {
     if (value != null && !GOALS.contains(value)) {
-      throw DomainException.invalidField("goal_type", "Choose one of: " + String.join(", ", GOALS) + ".");
+      throw DomainException.invalidField(
+          "goal_type", "Choose one of: " + String.join(", ", GOALS) + ".");
     }
     return value;
   }

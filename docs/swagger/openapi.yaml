@@ -898,6 +898,56 @@ paths:
       - gym_admin
       x-db-tables:
       - client_profiles
+  /gyms/{gym_id}/clients/{client_id}/today:
+    get:
+      operationId: getToday
+      summary: Today's plan
+      description: |-
+        What the client should do now: the active program, the next planned day, how many workouts were done this week, and whether a missing medical clearance blocks training. With no active program `program` and `next_day` are null (the app shows an empty state). Calories and weight come from the nutrition and progress endpoints.
+
+        **Roles:** gym_admin, trainer, nutritionist, client. **Tables:** `programs`, `program_days`, `program_day_exercises`, `workout_sessions`, `health_screenings`.
+      tags:
+      - Workouts
+      parameters:
+      - $ref: '#/components/parameters/GymId'
+      - $ref: '#/components/parameters/ClientId'
+      responses:
+        '200':
+          description: OK.
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TodayPlan'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      x-roles:
+      - gym_admin
+      - trainer
+      - nutritionist
+      - client
+      x-db-tables:
+      - programs
+      - program_days
+      - program_day_exercises
+      - workout_sessions
+      - health_screenings
   /gyms/{gym_id}/clients/{client_id}/staff:
     get:
       operationId: listClientStaff
@@ -12503,6 +12553,60 @@ components:
               type: double_progression
               increment_kg: 2.5
             notes: null
+    TodayPlan:
+      type: object
+      required:
+      - client_id
+      - blocked_by_clearance
+      - workouts_this_week
+      properties:
+        client_id:
+          type: string
+          format: uuid
+        blocked_by_clearance:
+          type: boolean
+          description: True while a flagged health screening has no clearance. The app replaces "Start workout" with an explanation and nothing can be started.
+        program:
+          type: object
+          nullable: true
+          description: The client's active program, or null when the coach has not assigned one.
+          properties:
+            id:
+              type: string
+              format: uuid
+            name:
+              type: string
+        next_day:
+          type: object
+          nullable: true
+          description: The next planned workout, after the one logged last.
+          properties:
+            program_day_id:
+              type: string
+              format: uuid
+            label:
+              type: string
+              example: Push A
+            week_no:
+              type: integer
+            day_no:
+              type: integer
+            exercise_count:
+              type: integer
+            estimated_minutes:
+              type: integer
+        workouts_this_week:
+          type: object
+          required:
+          - done
+          - planned
+          properties:
+            done:
+              type: integer
+              description: Workouts started since Monday (UTC).
+            planned:
+              type: integer
+              description: Training days in the program week.
     ProgramMuscleVolume:
       type: object
       required:

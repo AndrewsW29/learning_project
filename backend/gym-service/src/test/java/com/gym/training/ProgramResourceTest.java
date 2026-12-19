@@ -74,7 +74,13 @@ class ProgramResourceTest {
   }
 
   private static String day(int dayNo, String label, String... lines) {
-    return "{\"day_no\":" + dayNo + ",\"label\":\"" + label + "\",\"exercises\":[" + String.join(",", lines) + "]}";
+    return "{\"day_no\":"
+        + dayNo
+        + ",\"label\":\""
+        + label
+        + "\",\"exercises\":["
+        + String.join(",", lines)
+        + "]}";
   }
 
   private static String days(String... days) {
@@ -211,15 +217,22 @@ class ProgramResourceTest {
   void eachBadLineIs422NamingTheProblem() {
     String id = template("T");
     String badRange =
-        "{\"exercise_id\":\"" + bench + "\",\"position\":1,\"sets\":3,\"rep_min\":12,\"rep_max\":8}";
+        "{\"exercise_id\":\""
+            + bench
+            + "\",\"position\":1,\"sets\":3,\"rep_min\":12,\"rep_max\":8}";
     String zeroSets = line(bench, 1, 0);
     String unknownExercise = line(UUID.randomUUID().toString(), 1, 3);
     String badRir = line(bench, 1, 3).replace("\"target_rir\":2", "\"target_rir\":9");
 
     for (String bad : new String[] {badRange, zeroSets, unknownExercise, badRir}) {
-      putDays(coach, id, days(day(1, "Push", bad))).then().statusCode(422).body("errors.field", hasItem("days"));
+      putDays(coach, id, days(day(1, "Push", bad)))
+          .then()
+          .statusCode(422)
+          .body("errors.field", hasItem("days"));
     }
-    putDays(coach, id, days(day(1, "Push", line(bench, 1, 3), line(row, 1, 3)))).then().statusCode(422);
+    putDays(coach, id, days(day(1, "Push", line(bench, 1, 3), line(row, 1, 3))))
+        .then()
+        .statusCode(422);
     putDays(coach, id, days(day(8, "Push"))).then().statusCode(422);
     putDays(coach, id, days(day(1, "A"), day(1, "B"))).then().statusCode(422);
     putDays(coach, id, days(day(1, " "))).then().statusCode(422);
@@ -235,7 +248,11 @@ class ProgramResourceTest {
   void aRetiredExerciseCannotBeAdded() {
     String id = template("T");
     String retired = UUID.randomUUID().toString();
-    data.sql("insert into exercises (id, gym_id, name, is_active) values (?, ?, ?, false)", UUID.fromString(retired), gym, "Old " + retired);
+    data.sql(
+        "insert into exercises (id, gym_id, name, is_active) values (?, ?, ?, false)",
+        UUID.fromString(retired),
+        gym,
+        "Old " + retired);
 
     putDays(coach, id, days(day(1, "Push", line(retired, 1, 3)))).then().statusCode(422);
   }
@@ -247,7 +264,11 @@ class ProgramResourceTest {
 
     putDays(coach, id, body).then().statusCode(200).body("days", hasSize(2));
     putDays(coach, id, body).then().statusCode(200).body("days", hasSize(2));
-    putDays(coach, id, days(day(3, "Legs"))).then().statusCode(200).body("days", hasSize(1)).body("days[0].label", equalTo("Legs"));
+    putDays(coach, id, days(day(3, "Legs")))
+        .then()
+        .statusCode(200)
+        .body("days", hasSize(1))
+        .body("days[0].label", equalTo("Legs"));
     given()
         .auth()
         .oauth2(coach.token())
@@ -260,7 +281,8 @@ class ProgramResourceTest {
   @Test
   void weeklyVolumeCountsSecondaryMusclesHalfAndFlagsLowAndHighWithoutBlocking() {
     String id = template("T");
-    // bench: chest primary, front delts and triceps secondary. 12 sets: chest 12 (ok), triceps 6 (low)
+    // bench: chest primary, front delts and triceps secondary. 12 sets: chest 12 (ok), triceps 6
+    // (low)
     putDays(coach, id, days(day(1, "Push", line(bench, 1, 6)), day(2, "Push 2", line(bench, 1, 6))))
         .then()
         .statusCode(200)
@@ -288,7 +310,13 @@ class ProgramResourceTest {
             .post(base())
             .path("id");
 
-    given().auth().oauth2(coach.token()).get(base() + "/" + t).then().statusCode(200).body("name", equalTo("Template A"));
+    given()
+        .auth()
+        .oauth2(coach.token())
+        .get(base() + "/" + t)
+        .then()
+        .statusCode(200)
+        .body("name", equalTo("Template A"));
     given()
         .auth()
         .oauth2(coach.token())
@@ -334,11 +362,21 @@ class ProgramResourceTest {
   @Test
   void aClientSeesOnlyTheirOwnNonDraftPrograms() {
     String draft =
-        given().auth().oauth2(coach.token()).contentType("application/json")
-            .body("{\"name\":\"Draft\",\"client_id\":\"" + clientId + "\"}").post(base()).path("id");
+        given()
+            .auth()
+            .oauth2(coach.token())
+            .contentType("application/json")
+            .body("{\"name\":\"Draft\",\"client_id\":\"" + clientId + "\"}")
+            .post(base())
+            .path("id");
     String active =
-        given().auth().oauth2(coach.token()).contentType("application/json")
-            .body("{\"name\":\"Live\",\"client_id\":\"" + clientId + "\",\"status\":\"active\"}").post(base()).path("id");
+        given()
+            .auth()
+            .oauth2(coach.token())
+            .contentType("application/json")
+            .body("{\"name\":\"Live\",\"client_id\":\"" + clientId + "\",\"status\":\"active\"}")
+            .post(base())
+            .path("id");
     String t = template("Template");
 
     given()
@@ -371,9 +409,30 @@ class ProgramResourceTest {
         .body("name", equalTo("New"))
         .body("status", equalTo("archived"))
         .body("weeks", equalTo(8));
-    given().auth().oauth2(coach.token()).contentType("application/json").body("{}").patch(base() + "/" + id).then().statusCode(400);
-    given().auth().oauth2(coach.token()).contentType("application/json").body("{\"is_template\":false}").patch(base() + "/" + id).then().statusCode(400);
-    given().auth().oauth2(coach.token()).contentType("application/json").body("{\"status\":\"live\"}").patch(base() + "/" + id).then().statusCode(422);
+    given()
+        .auth()
+        .oauth2(coach.token())
+        .contentType("application/json")
+        .body("{}")
+        .patch(base() + "/" + id)
+        .then()
+        .statusCode(400);
+    given()
+        .auth()
+        .oauth2(coach.token())
+        .contentType("application/json")
+        .body("{\"is_template\":false}")
+        .patch(base() + "/" + id)
+        .then()
+        .statusCode(400);
+    given()
+        .auth()
+        .oauth2(coach.token())
+        .contentType("application/json")
+        .body("{\"status\":\"live\"}")
+        .patch(base() + "/" + id)
+        .then()
+        .statusCode(422);
   }
 
   @Test
@@ -386,35 +445,89 @@ class ProgramResourceTest {
             .auth()
             .oauth2(client.token())
             .contentType("application/json")
-            .body("{\"answers\":" + answers + ",\"signed_at\":\"" + java.time.Instant.now().minusSeconds(60) + "\",\"signed_name\":\"C\"}")
+            .body(
+                "{\"answers\":"
+                    + answers
+                    + ",\"signed_at\":\""
+                    + java.time.Instant.now().minusSeconds(60)
+                    + "\",\"signed_name\":\"C\"}")
             .post("/gyms/" + gym + "/clients/" + clientId + "/screenings")
             .path("id");
     String id =
-        given().auth().oauth2(coach.token()).contentType("application/json")
-            .body("{\"name\":\"P\",\"client_id\":\"" + clientId + "\"}").post(base()).path("id");
+        given()
+            .auth()
+            .oauth2(coach.token())
+            .contentType("application/json")
+            .body("{\"name\":\"P\",\"client_id\":\"" + clientId + "\"}")
+            .post(base())
+            .path("id");
 
-    given().auth().oauth2(coach.token()).contentType("application/json").body("{\"status\":\"active\"}")
-        .patch(base() + "/" + id).then().statusCode(422).body("errors.field", hasItem("status"));
-    given().auth().oauth2(coach.token()).contentType("application/json")
+    given()
+        .auth()
+        .oauth2(coach.token())
+        .contentType("application/json")
+        .body("{\"status\":\"active\"}")
+        .patch(base() + "/" + id)
+        .then()
+        .statusCode(422)
+        .body("errors.field", hasItem("status"));
+    given()
+        .auth()
+        .oauth2(coach.token())
+        .contentType("application/json")
         .body("{\"name\":\"Q\",\"client_id\":\"" + clientId + "\",\"status\":\"active\"}")
-        .post(base()).then().statusCode(422);
+        .post(base())
+        .then()
+        .statusCode(422);
 
-    given().auth().oauth2(admin.token()).contentType("application/json").body("{\"clearance_note\":\"Dr Lee\"}")
-        .post("/gyms/" + gym + "/clients/" + clientId + "/screenings/" + screening + "/clearance").then().statusCode(200);
-    given().auth().oauth2(coach.token()).contentType("application/json").body("{\"status\":\"active\"}")
-        .patch(base() + "/" + id).then().statusCode(200).body("status", equalTo("active"));
+    given()
+        .auth()
+        .oauth2(admin.token())
+        .contentType("application/json")
+        .body("{\"clearance_note\":\"Dr Lee\"}")
+        .post("/gyms/" + gym + "/clients/" + clientId + "/screenings/" + screening + "/clearance")
+        .then()
+        .statusCode(200);
+    given()
+        .auth()
+        .oauth2(coach.token())
+        .contentType("application/json")
+        .body("{\"status\":\"active\"}")
+        .patch(base() + "/" + id)
+        .then()
+        .statusCode(200)
+        .body("status", equalTo("active"));
   }
 
   @Test
   void onlyGymAdminsAndTrainersChangeProgramsAndOtherGymsAreNotFound() {
     String id = template("T");
     for (Member who : new Member[] {nutritionist, client}) {
-      given().auth().oauth2(who.token()).contentType("application/json").body("{\"name\":\"X\",\"is_template\":true}").post(base()).then().statusCode(403);
-      given().auth().oauth2(who.token()).contentType("application/json").body("{\"name\":\"X\"}").patch(base() + "/" + id).then().statusCode(403);
+      given()
+          .auth()
+          .oauth2(who.token())
+          .contentType("application/json")
+          .body("{\"name\":\"X\",\"is_template\":true}")
+          .post(base())
+          .then()
+          .statusCode(403);
+      given()
+          .auth()
+          .oauth2(who.token())
+          .contentType("application/json")
+          .body("{\"name\":\"X\"}")
+          .patch(base() + "/" + id)
+          .then()
+          .statusCode(403);
       putDays(who, id, "[]").then().statusCode(403);
     }
     Member outsider = data.member(data.gym(), "gym_admin");
     given().auth().oauth2(outsider.token()).get(base() + "/" + id).then().statusCode(404);
-    given().auth().oauth2(admin.token()).get(base() + "/" + UUID.randomUUID()).then().statusCode(404);
+    given()
+        .auth()
+        .oauth2(admin.token())
+        .get(base() + "/" + UUID.randomUUID())
+        .then()
+        .statusCode(404);
   }
 }

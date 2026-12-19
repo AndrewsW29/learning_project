@@ -8,9 +8,9 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Hard sets per muscle for each week of a program. A primary muscle counts each set once, a secondary muscle
- * half. The flag compares the total with a band (the training style's, or 10 to 20 when there is none) and never
- * blocks saving.
+ * Hard sets per muscle for each week of a program. A primary muscle counts each set once, a
+ * secondary muscle half. The flag compares the total with a band (the training style's, or 10 to 20
+ * when there is none) and never blocks saving.
  */
 public final class WeeklyVolume {
 
@@ -47,7 +47,8 @@ public final class WeeklyVolume {
     perWeek.forEach(
         (weekNo, week) ->
             week.forEach(
-                (muscleId, sets) -> entries.add(new Entry(weekNo, muscleId, sets, status(sets, band)))));
+                (muscleId, sets) ->
+                    entries.add(new Entry(weekNo, muscleId, sets, status(sets, band)))));
     entries.sort(Comparator.comparingInt(Entry::weekNo).thenComparingInt(Entry::muscleId));
     return entries;
   }

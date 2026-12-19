@@ -9,6 +9,9 @@ import { MembersPageComponent } from './features/gym-settings/members/members-pa
 import { ClientDetailPageComponent } from './features/clients/client-detail-page.component';
 import { ClientsPageComponent } from './features/clients/clients-page.component';
 import { ExercisesPageComponent } from './features/exercises/exercises-page.component';
+import { ProgramEditorComponent } from './features/programs/editor/program-editor.component';
+import { unsavedGuard } from './features/programs/editor/unsaved.guard';
+import { ProgramsPageComponent } from './features/programs/programs-page.component';
 import { PlaceholderPageComponent } from './pages/placeholder-page.component';
 
 /** Coach workspace routes. Each placeholder is replaced by the page of its story. */
@@ -22,7 +25,8 @@ export const routes: Routes = [
       { path: 'dashboard', component: PlaceholderPageComponent, data: { title: 'Dashboard' } },
       { path: 'clients', component: ClientsPageComponent },
       { path: 'clients/:id', component: ClientDetailPageComponent },
-      { path: 'programs', component: PlaceholderPageComponent, data: { title: 'Programs' } },
+      { path: 'programs', component: ProgramsPageComponent },
+      { path: 'programs/:id', component: ProgramEditorComponent, canDeactivate: [unsavedGuard] },
       {
         path: 'nutrition-plans',
         component: PlaceholderPageComponent,

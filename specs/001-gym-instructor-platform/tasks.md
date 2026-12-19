@@ -181,17 +181,17 @@
 
 ### US2 / F-20 Build a program
 **Independent test**: new exercise starts at 3 x 8-12 @ 2 RIR, weekly sets per muscle flag low/high without blocking, rep_min>rep_max gives 422, leaving unsaved prompts, 500 keeps edits.
-- [ ] T101 [P] [US2] (F-20) Write failing tests for programs and `PUT /programs/{id}/days` (201, 200, 422 per line, unknown exercise) in `backend/gym-service/src/test/java/com/gym/training/ProgramResourceTest.java`
-- [ ] T102 [US2] (F-20) Implement the `Program` aggregate (days, exercise lines) and weekly volume calculation in `backend/gym-service/src/main/java/com/gym/training/domain/Program.java`
-- [ ] T103 [US2] (F-20) Implement use cases and `ProgramResource` in `backend/gym-service/src/main/java/com/gym/training/`
-- [ ] T104 [US2] (F-20) Build the program editor (tabs Workouts, Weekly volume, Notes, Assigned clients; 10-20 band chart; line table) in `frontend/angular-gym/src/app/features/programs/editor/`
-- [ ] T105 [US2] (F-20) Add the unsaved-changes guard and retry-on-500 that keeps edits in `frontend/angular-gym/src/app/features/programs/editor/unsaved.guard.ts`
+- [X] T101 [P] [US2] (F-20) Write failing tests for programs and `PUT /programs/{id}/days` (201, 200, 422 per line, unknown exercise) in `backend/gym-service/src/test/java/com/gym/training/ProgramResourceTest.java`
+- [X] T102 [US2] (F-20) Implement the `Program` aggregate (days, exercise lines) and weekly volume calculation in `backend/gym-service/src/main/java/com/gym/training/domain/Program.java`
+- [X] T103 [US2] (F-20) Implement use cases and `ProgramResource` in `backend/gym-service/src/main/java/com/gym/training/`
+- [X] T104 [US2] (F-20) Build the program editor (tabs Workouts, Weekly volume, Notes, Assigned clients; 10-20 band chart; line table) in `frontend/angular-gym/src/app/features/programs/editor/`
+- [X] T105 [US2] (F-20) Add the unsaved-changes guard and retry-on-500 that keeps edits in `frontend/angular-gym/src/app/features/programs/editor/unsaved.guard.ts`
 
 ### US2 / F-21 Duplicate a template and assign a program
 **Independent test**: clone for a client (201), template unchanged after edits, flagged client gives 422, other-gym client gives 404.
-- [ ] T106 [P] [US2] (F-21) Write failing tests for `POST /programs/{id}/clone` and the clearance block in `backend/gym-service/src/test/java/com/gym/training/ProgramCloneTest.java`
-- [ ] T107 [US2] (F-21) Implement `CloneProgram` use case with the clearance check in `backend/gym-service/src/main/java/com/gym/training/application/CloneProgram.java`
-- [ ] T108 [US2] (F-21) Build "Duplicate" and "Assigned clients" in `frontend/angular-gym/src/app/features/programs/assign/`
+- [X] T106 [P] [US2] (F-21) Write failing tests for `POST /programs/{id}/clone` and the clearance block in `backend/gym-service/src/test/java/com/gym/training/ProgramCloneTest.java`
+- [X] T107 [US2] (F-21) Implement `CloneProgram` use case with the clearance check in `backend/gym-service/src/main/java/com/gym/training/application/CloneProgram.java`
+- [X] T108 [US2] (F-21) Build "Duplicate" and "Assigned clients" in `frontend/angular-gym/src/app/features/programs/assign/`
 
 ### US2 / F-22 See today's plan (client)
 **Independent test**: Today shows next day, kcal left, weight, workouts done; no program shows empty state; flagged screening replaces "Start workout" with an explanation.

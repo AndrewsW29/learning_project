@@ -42,6 +42,11 @@ export class ExerciseService {
       .pipe(map((page) => page.data));
   }
 
+  get(id: string): Observable<Exercise> {
+    const base = this.base();
+    return base ? this.http.get<Exercise>(`${base}/${id}`) : EMPTY;
+  }
+
   muscles(): Observable<Muscle[]> {
     return this.http
       .get<{ data: Muscle[] }>(apiUrl('/muscles?limit=100'))
